@@ -1,0 +1,10 @@
+chrome08/
+chrome08qa/
+.tmp13/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12

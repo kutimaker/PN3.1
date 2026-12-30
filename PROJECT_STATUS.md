@@ -1,0 +1,7 @@
+# PN3 / AshMoon — handoff
+
+Snapshot copied 2026-12-30. Latest available build in this snapshot: `builds/AshMoon-1.3.html` (open directly in Chrome or Edge). Prior builds are retained. Read `README.md`, `AGENTS.md`, `docs/PROJECT_CONTEXT.md`, `docs/GAME_DESIGN_1.3.md` and `docs/CHAT_HISTORY.md` to recover the development context. README may refer to older builds; use the latest existing version and verify actual behavior before making changes.
+
+Large HTML builds are managed by Git LFS. After cloning, run `git lfs pull` before opening or editing those files. Do not overwrite archived builds; keep future versions separate. Browser test profiles and temporary test folders are intentionally excluded. Browser localStorage game saves are not part of the repository.
+
+Verified snapshot: 2026-12-30 12:53:27 UTC. SHA-256 of builds/AshMoon-1.3.html: 787D0F3F7B5098FF602EE6048B30287F2BE822C1722212894DD7C136D6F1B71F.

@@ -1,0 +1,84 @@
+#map13{width:min(1310px,98vw);max-width:100vw;max-height:98dvh;border:3px solid #432513;padding:0;border-radius:8px;overflow:auto;background:#562e1e}
+#map13::backdrop{background:#1d0e0ada;backdrop-filter:blur(4px)}
+.journey13 header,.journey13 nav{width:100%;margin:0;flex-wrap:nowrap;height:auto;position:relative;inset:auto;overflow:visible}
+.journey13 .node13{line-height:1;min-height:0}
+.journey13 .node13:hover{z-index:2}
+.face13,.loot13,.quick13{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.face13 .sprite,.face13 .pet12{width:clamp(58px,6vw,96px);height:auto;aspect-ratio:1}
+.loot13 span{display:grid;justify-items:center;gap:5px;font-size:.85em}
+.product13{display:inline-block;width:48px;flex:none;aspect-ratio:1;border:2px solid #c68f4c;border-radius:8px;box-shadow:0 1px 3px #271309a6;background-size:400% 400%}
+.quick13{justify-content:flex-start;margin:8px 0}.quick13 button{padding:7px 10px;font-weight:bold}
+#scene{width:100%;height:auto;aspect-ratio:16/9;container-type:inline-size;border:0;border-radius:10px;margin:8px 0;background-repeat:no-repeat;background-size:100% 100%;background-position:center;isolation:isolate;overflow:hidden;--paper13:linear-gradient(#fff5d7,#f4e0ba 65%,#deb579);--wood13:#58311c}
+#scene #hud{position:absolute;inset:0;display:block;pointer-events:none;text-shadow:none;color:#351b0f;font:800 1.25cqw/1.1 'Segoe UI',sans-serif}
+.unit13{position:absolute;top:5.8%;left:3%;width:29.3%;height:15.4%;display:flex;align-items:center;background:var(--paper13);border:.28cqw solid var(--wood13);border-radius:6cqw 1cqw 1cqw 6cqw;box-shadow:0 .25cqw .45cqw #22100088,inset 0 0 0 .26cqw #ffe7ae,inset 0 0 0 .4cqw #a26e3f;padding-right:1cqw}
+.east13{left:auto;right:3%;flex-direction:row-reverse;text-align:right;border-radius:1cqw 6cqw 6cqw 1cqw;padding:0 0 0 1cqw}
+.portrait13{width:28%;aspect-ratio:1;flex:none;overflow:hidden;background:radial-gradient(#fff4c0,#d7a560);border-radius:50%;border:.32cqw double #4a2c16;box-shadow:0 0 0 .16cqw #e6bb71}
+.portrait13 .sprite{width:100%;height:100%;transform:translateY(24%) scale(1.55)}
+.east13 .portrait13{transform:scaleX(-1)}
+.stats13{flex:1;padding:0 .45cqw;min-width:0}.stats13 strong{color:#321c10;font-size:1.32cqw}.stats13 small{display:block;font:700 .96cqw/1.15 'Segoe UI',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#643d28}
+.gauge13{position:relative;overflow:hidden;border:.12cqw solid #401b14;border-radius:.35cqw;background:#4c3026;height:1.65cqw;margin:.18cqw 0;font:800 1.07cqw/1.35 Arial;color:white;text-align:center;text-shadow:0 1px 2px #170b0b,0 0 3px #110400}
+.gauge13 i{display:block;height:100%;background:linear-gradient(#ff8070,#e0322e 55%,#ae1714)}.east13 i{margin-left:auto}.gauge13 b{position:absolute;inset:0}
+.mana13{height:1.26cqw;width:87%;font-size:.84cqw}.mana13 i{background:linear-gradient(#93f6ff,#1987e9)}.charge13{height:.7cqw;width:77%}.charge13 i{background:linear-gradient(#ffe674,#ff7b14)}.east13 :is(.mana13,.charge13){margin-left:auto}
+.area13,.count13{position:absolute;left:50%;transform:translateX(-50%);display:grid;place-items:center;white-space:nowrap;box-shadow:0 .18cqw .25cqw #311c1266,inset 0 0 0 .18cqw #f9d794,inset 0 0 0 .28cqw #94663b;background:var(--paper13);border:.2cqw solid var(--wood13);border-radius:.65cqw}
+.area13{top:14.1%;width:26%;height:6.15%;text-transform:uppercase;font-size:1.48cqw}.count13{bottom:15%;height:3.4%;width:35.6%;font-size:1.08cqw}
+.strip13{position:absolute;bottom:2.25%;width:36.2%;height:10.7%;left:31.9%;background:#f9e8c8;display:flex;align-items:center;justify-content:space-around}
+.strip13>span{display:grid;place-items:center;position:relative;width:15%;height:98%;overflow:visible}
+.strip13 .product13,.strip13 .empty13{width:91%;border:.2cqw solid #55381c;border-radius:.5cqw;box-shadow:0 0 0 .13cqw #c6995e;align-self:start}
+.strip13 .empty13{width:13%;height:80%;background:#523725}
+.strip13 .soon13 i{box-shadow:0 0 0 .2cqw #ffea72,0 0 .85cqw .2cqw #fa771c}
+.strip13 b{position:absolute;right:-.08cqw;bottom:.85cqw;background:#30190e;border:.14cqw solid #ffd589;color:white;border-radius:2cqw;min-width:1.85cqw;text-align:center;font-size:1.3cqw;line-height:1.2;padding:.04cqw}
+.strip13 small{position:absolute;bottom:0;color:#371d12;font-size:.89cqw}
+#scene :is(#motion10,#speed,#fight,#log13){position:absolute;left:2.1%;bottom:3.1%;width:8.45%;height:6.3%;font:800 1.15cqw/1 'Segoe UI',sans-serif;color:#472617;border:.18cqw solid #452311;background:var(--paper13);padding:0;box-shadow:inset 0 0 0 .2cqw #ffe1a8,inset 0 0 0 .32cqw #a77c43,0 .15cqw .25cqw #2d160866;border-radius:.5cqw;z-index:6;text-shadow:none}
+#scene #speed{left:10.65%;font-size:1.65cqw}#scene #log13{left:81.2%}#scene #action{inset:0;height:100%;width:100%}
+#scene #fight{left:89.6%;width:8.55%;color:white;background:linear-gradient(#ff8533,#b52c08);text-shadow:0 1px 2px #531709}
+#scene #flash{top:24%}
+#scene #enemyPet{position:absolute;right:5%;bottom:18%;width:min(11%,106px,18vh);aspect-ratio:1;pointer-events:none;transform:scaleX(-1);filter:drop-shadow(0 5px 4px #27101b77)}
+#scene #enemyPet .pet12{display:block;position:absolute;left:50%;bottom:0;width:calc(91% / var(--ratio));max-width:none;transform:translate(-50%,6%);animation:blink12 3.65s steps(1,end) infinite}
+#scene[data-art="16"] .area13{top:13%;height:8%}
+#scene .side{bottom:26%}#scene #petArt,#scene #enemyPet{bottom:22%}
+#combat .grid{display:block}#combat .grid article:first-child{display:none}
+#scene #hud .strip13>span{pointer-events:auto;cursor:default}
+@media(max-width:760px){
+ #scene{aspect-ratio:auto;height:clamp(370px,105vw,485px);background-size:auto 172%;background-position:center 51%;border:3px ridge #cc9c58}
+ #scene #petArt,#scene #enemyPet{width:15%;bottom:30%}#scene #enemyPet{right:2%}
+ #scene .side{bottom:34%}
+ #scene #hud{font-size:12px}
+ .unit13{top:1.5%;left:1%;width:48.5%;height:17%;border-radius:8px;padding:4px;border-width:2px}.east13{left:auto;right:1%}
+ .portrait13{display:none}.stats13 strong{font-size:12px}.stats13 small{font-size:10px}.gauge13{height:14px;font-size:10px}.mana13{height:10px;font-size:8px}.charge13{height:4px}
+ #scene #hud .area13{top:19%;height:6%;font-size:12px;min-width:50%;border-radius:5px}
+ #scene #flash{top:26%;font-size:11px}
+ .strip13{width:100%;left:0;height:15%;bottom:10%;padding:3px 2px;border-top:3px ridge #af863b}
+ .strip13 .product13{width:min(83%,50px);border-radius:5px}.strip13 small{font-size:10px}.strip13 b{font-size:13px;min-width:19px;border-radius:18px;bottom:10px}
+ .count13{bottom:25%;height:5%;width:64%;font-size:11px}
+ #scene :is(#motion10,#speed,#fight,#log13){bottom:0;height:10%;width:25%;left:0;font-size:12px;border:1px solid #472817}
+ #scene #speed{left:25%}#scene #log13{left:50%}#scene #fight{left:75%}
+ .pin:first-of-type,.map .pin:nth-child(2){max-width:33%;padding:6px}
+ .journey13 .face13 .sprite,.journey13 .face13 .pet12{width:44%}
+ .loot13 .product13{width:32px}.loot13 span{font-size:11px}
+ #map13{width:100vw;border:0}
+}
+
+.journey13 aside b,.journey13 header b{color:inherit}
+#scene .strip13 b{color:white}#scene .strip13 small{line-height:1}
+#scene .count13{color:#3a2016}
+#scene .unit13 .stats13 strong{white-space:nowrap}
+@media(max-width:760px){
+ #scene .strip13 .product13{width:min(73%,38px)}
+ #scene .strip13 small{bottom:0;font:700 9px/10px Arial}
+ #scene .strip13 b{bottom:12px}
+ #scene .strip13>span{height:100%}
+ #scene .unit13 .stats13 strong{font-size:11.5px}
+ #scene .strip13{height:60px}
+ #scene .count13{bottom:calc(10% + 60px)}
+ #scene .unit13 .stats13 small{max-width:41vw}
+ #scene .side{bottom:36%}
+ #scene #petArt,#scene #enemyPet{bottom:32%}
+ #desk .info .quick13 button{font-size:12px;padding:7px}
+ main>header h1{font-size:14px;white-space:nowrap}
+}
+
+
+.round13{display:none}
+@media(min-width:761px){
+ #scene[data-art="16"] .round13{display:grid;place-items:center;position:absolute;left:53.7%;top:3.35%;height:5.85%;width:9.6%;background:var(--paper13);border:.18cqw solid var(--wood13);border-radius:2cqw;box-shadow:inset 0 0 0 .19cqw #fbdca2;font-size:1.3cqw}
+}

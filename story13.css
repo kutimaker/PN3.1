@@ -1,0 +1,25 @@
+.journey13{--ink:#412617;--edge:#62442c;--paper:linear-gradient(110deg,#e6c591,#fff5d9 13%,#f7ebcf 83%,#e3c599);display:grid;grid-template-columns:minmax(0,1fr) 29%;grid-template-rows:auto minmax(0,1fr);background:#442617;color:var(--ink);font:600 clamp(13px,1.18vw,19px)/1.25 'Segoe UI',sans-serif;min-height:min(95dvh,52vw);isolation:isolate}
+.journey13 header,.atlas13 nav{background:repeating-linear-gradient(176deg,#fff0 0 20px,#31130221 21px 23px),linear-gradient(#73462d,#a06c45 46%,#663e29);display:flex;align-items:center;justify-content:space-between;gap:.45em;padding:.65em 1.1em;border:3px solid #392010;box-shadow:inset 0 0 0 2px #ba925e;color:#fff1c5}
+.journey13 header{grid-column:1/-1;position:relative;z-index:2}
+.journey13 button,.journey13 strong{font:800 1em/1.2 'Segoe UI',sans-serif;color:var(--ink);background:var(--paper);border:2px solid #492a19;box-shadow:inset 0 0 0 2px #ffefc7,inset 0 0 0 4px #bc9865,0 3px 4px #200f0c88;border-radius:.45em;padding:.65em 1.2em;min-height:0;margin:0;text-shadow:0 1px #fff6dd}
+.journey13 strong{position:absolute;left:50%;transform:translateX(-50%);text-transform:uppercase;letter-spacing:.025em;font-size:1.6em;padding:.45em 1.9em;border:5px ridge #8a9047;outline:2px solid #40301d;border-radius:.14em;white-space:nowrap}
+.atlas13{display:grid;grid-template-rows:minmax(290px,1fr) auto;min-width:0}
+.atlas13 nav{justify-content:center;padding:.7em .45em;gap:.55em;border-top:5px ridge #94964f}
+.atlas13 nav button{flex:1;min-width:0;padding:.7em .1em}
+.atlas13 nav [aria-pressed=true]{background:linear-gradient(#ffeeb0,#f9bd50 65%,#c58026)}
+.terrain13{position:relative;background-size:100% 100%;box-shadow:inset 0 0 20px #23100477;container-type:inline-size}
+.terrain13>svg{position:absolute;inset:0;width:100%;height:100%}
+.journey13 .node13{position:absolute;transform:translate(-50%,-50%);width:8.2%;min-width:36px;aspect-ratio:1;padding:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#78634a,#302016);border:2px solid #312015;box-shadow:inset 0 0 0 .38cqw #ffe8b4,inset 0 0 0 .65cqw #4d301a,0 3px 6px #321b18a6;color:#ffedc4;text-shadow:1px 2px #372516;font-size:max(19px,4cqw)}
+.journey13 .past13{background:radial-gradient(#669944,#12332b);color:#cafa75}
+.journey13 .boss13{background:radial-gradient(#bc3929,#390f21);color:#ffe3da}
+.journey13 .node13[aria-pressed=true]{outline:.5cqw solid #fff4ad;outline-offset:.45cqw;filter:drop-shadow(0 0 .75cqw #ffc12d)}
+.node13 span{position:absolute;top:88%;left:50%;transform:translateX(-50%);background:var(--paper);white-space:nowrap;color:#361e11;border:2px solid #543323;padding:.35em .5em;box-shadow:0 2px 3px #331c1488;border-radius:2px;font-size:max(11px,1.59cqw);text-shadow:none}
+.node13 em{font-style:normal}.boss13 span{color:#fff2d9;background:linear-gradient(#ae4634,#75261c)}
+.journey13 aside{display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:.75em;padding:1.4em 1em;text-align:center;background:var(--paper);border:7px ridge #8a8c48;box-shadow:inset 0 0 16px #91592a6b}
+.journey13 aside h2,.journey13 aside p,.journey13 aside small{margin:0;color:var(--ink);line-height:1.3;text-shadow:none}
+.journey13 aside h2{font-size:1.6em}.journey13 aside p{font-weight:500}
+.journey13 fieldset{border:2px solid #c4ab83;border-radius:10px;margin:0;min-width:0;padding:.55em}
+.journey13 legend{font-size:.85em;letter-spacing:.025em;text-transform:uppercase;padding:0 .65em;font-weight:800}
+.journey13 .start13{background:linear-gradient(#ff9237,#d84d20 45%,#a02612);color:#fff6da;box-shadow:inset 0 0 0 3px #ffd680,inset 0 0 0 5px #ab3b1b,0 2px 5px #5f301959;font-size:1.3em;text-shadow:0 2px 1px #711a08;text-transform:uppercase;padding:.85em .3em}
+@media(max-width:760px){.journey13{display:flex;flex-direction:column;font-size:13px}.journey13 header{padding:.65em .5em}.journey13 header button{padding:.7em}.journey13 strong{font-size:1.08em;padding:.5em}.journey13 .node13 em{display:none}.atlas13 nav{gap:3px}.atlas13 nav button{font-size:12px;padding:.9em 0}.atlas13{grid-template-rows:clamp(240px,70vw,355px) auto}.journey13 aside{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.journey13 aside>:not(fieldset){grid-column:1/-1}.journey13 legend{font-size:10px;padding:0 3px}.journey13 fieldset{padding:.45em .15em}.journey13 aside h2{font-size:1.4em}}
+

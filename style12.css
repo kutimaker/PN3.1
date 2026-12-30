@@ -1,0 +1,22 @@
+.pet12.familiar{background-size:600% 600%;background-repeat:no-repeat;display:inline-block;aspect-ratio:1}
+#scene #petArt{aspect-ratio:1;pointer-events:none}
+#scene #petArt .pet12{display:block;position:absolute;left:50%;bottom:0;width:calc(91% / var(--ratio));max-width:none;transform:translate(-50%,6%);animation:blink12 3.65s steps(1,end) infinite}
+@keyframes blink12{0%,91%,96%,100%{background-position-x:0}92%{background-position-x:20%}}
+.keeper12{max-width:720px;margin:auto}
+.keeper12 select{max-width:80%;border:1px solid #b98b56;background:#2d1d30;color:#ffeac8;padding:8px 14px;border-radius:9px;font:inherit}
+.squad12{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+.squad12 button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px 7px;min-width:0;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.squad12 .pet12{width:100%;max-width:85px;margin-bottom:4px}
+.squad12 button[aria-pressed=true]{background:linear-gradient(#773849,#492343);color:#ffde93;box-shadow:inset 0 0 0 2px #ffc176}
+.range12{height:clamp(184px,26vh,255px);border-radius:12px;background:radial-gradient(ellipse at 55% 83%,#895470,#392846 55%,#191629);border:1px solid #ac774b}
+.range12 #target12,.range12 #sample12{position:absolute;pointer-events:none}
+.range12 #target12 canvas.body08{display:block;width:100%!important;height:auto!important;max-width:none!important;margin:0}
+.range12 #sample12{width:100%;height:100%;inset:0;z-index:2}
+.range12 #caption12{position:absolute;top:9px;left:0;width:100%;color:#ffdfaa;text-align:center}
+.keeper12 .barrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px auto}
+.keeper12 .barrow button{flex:auto;padding:8px}
+.keeper12 p{line-height:1.35;margin:9px auto}
+@media(max-width:560px){.squad12{grid-template-columns:repeat(3,minmax(0,1fr))}.squad12 .pet12{width:56px}.keeper12 .barrow button{font-size:13px}.keeper12 p{font-size:13px}}
+
+
+#frames12{width:100%;background:#302337;border-radius:10px}#goPets12{margin-top:10px;width:100%}

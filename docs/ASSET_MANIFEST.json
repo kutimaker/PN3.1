@@ -1,0 +1,264 @@
+[
+  {
+    "path": "assets/backgrounds/Весенний горный городок под сакурой.png",
+    "original_name": "Весенний горный городок под сакурой.png",
+    "size_bytes": 3703487,
+    "sha256": "b80ffb72c77bb30c08b6ab8f950acf86f7ffe48dfe0fa939ab551246fc8b12cc",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "builds/AshMoon-0.6.html",
+    "original_name": "AshMoon-0.6.html",
+    "size_bytes": 12050697,
+    "sha256": "c90d271701214426f9bed1d8f47eadbf8682b11f3d9138b602c8f7bc20fb3a74",
+    "source": "ChatGPT Library — generated"
+  },
+  {
+    "path": "assets/sprites/Анимационный спрайтшит чиби-героев 4×4.png",
+    "original_name": "Анимационный спрайтшит чиби-героев 4×4.png",
+    "size_bytes": 1920368,
+    "sha256": "d5f9a429705d47a42582707087bdbddd9444e6fcd6258028fa46b86b66c660f1",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Чиби-герои -  16 боевых поз.png",
+    "original_name": "Чиби-герои: 16 боевых поз.png",
+    "size_bytes": 1238739,
+    "sha256": "6dfdb3c5a9afc47f467d2957d509b1c9cb65d63281607dfba4c9228e7326b2cb",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайтшит -  четыре героя в боевых позах.png",
+    "original_name": "Чиби-спрайтшит: четыре героя в боевых позах.png",
+    "size_bytes": 1801312,
+    "sha256": "a581483977100c15edfe20b905206ae0686e233297751e22d4b8234036355d49",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайтшит 4×4 с четырьмя героями.png",
+    "original_name": "Чиби-спрайтшит 4×4 с четырьмя героями.png",
+    "size_bytes": 1489837,
+    "sha256": "a669df60370634f7d1be4bf7616117d420b97037c34889aa40494f42c5420e3c",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайты Наруто и Саске.png",
+    "original_name": "Чиби-спрайты Наруто и Саске.png",
+    "size_bytes": 1611655,
+    "sha256": "99fd12bb99e690bbc050abe41f7600be9816df59d5316c3102867400907e0ef1",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайт-лист 4×4 с героями.png",
+    "original_name": "Чиби-спрайт-лист 4×4 с героями.png",
+    "size_bytes": 1749897,
+    "sha256": "cae73fc94bee143a7ca3e4dded734c38148b6f281fe5307a89d934b5b254f2fd",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Боевые чиби-спрайты Ичиго и Рукии.png",
+    "original_name": "Боевые чиби-спрайты Ичиго и Рукии.png",
+    "size_bytes": 1784760,
+    "sha256": "5caf27af787b799563c6b3e2698cdf9cd6739fb6ae8a1faf275e7fdef6a32571",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайтшит четырёх героев в боевых позах.png",
+    "original_name": "Чиби-спрайтшит четырёх героев в боевых позах.png",
+    "size_bytes": 1443202,
+    "sha256": "47b1b6b2e8c57c572a83308da5d1d465e93c70cc9adf7b9b836af07b478a1cab",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайтлист Боруто и Какаши.png",
+    "original_name": "Чиби-спрайтлист Боруто и Какаши.png",
+    "size_bytes": 1803683,
+    "sha256": "1b8a9e3cd2741aaf3183794f60d9a8d8426c5b02ca06cf111fa83d10b709382f",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайты Тандзиро и Незуко.png",
+    "original_name": "Чиби-спрайты Тандзиро и Незуко.png",
+    "size_bytes": 1704994,
+    "sha256": "4322261b3de7d5adb9c735d4eba7d2c1c8f33c29f34d315b4ff854030d8248cf",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайт-лист Луффи и Зоро.png",
+    "original_name": "Чиби-спрайт-лист Луффи и Зоро.png",
+    "size_bytes": 1756431,
+    "sha256": "53bcdd3a4595cc2e45713791459da6ebb9b7d8ef7b67144339f6831d768ad8f3",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Чиби-спрайты Юдзи и Годжо.png",
+    "original_name": "Чиби-спрайты Юдзи и Годжо.png",
+    "size_bytes": 1654130,
+    "sha256": "9f358fed6c7b74a200185f1512f7ca6ce664a7e1d705b8ceeb3304b75d4e9c36",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Пиксельные воины -  8 боевых поз.png",
+    "original_name": "Пиксельные воины: 8 боевых поз.png",
+    "size_bytes": 2557266,
+    "sha256": "ae63d187e427104334c1797a7d500f39237c00956f6e97a1328cfcc00ad34e9c",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Спрайт-лист лучницы и робота-жука.png",
+    "original_name": "Спрайт-лист лучницы и робота-жука.png",
+    "size_bytes": 3127303,
+    "sha256": "6e4b963f6d6848f15b441c482152d74d691e1c0160d8eb269d856774cd325a5b",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Пиксельная анимация самурая и они.png",
+    "original_name": "Пиксельная анимация самурая и они.png",
+    "size_bytes": 2091087,
+    "sha256": "c78fab81b57c183b4a54b0b9489e8182b31ab34e00af21d384b7a81961320b52",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Спрайт-лист следопытки и пантеры-воина.png",
+    "original_name": "Спрайт-лист следопытки и пантеры-воина.png",
+    "size_bytes": 1840276,
+    "sha256": "ddd89d92f0189ca11bf69a1c1ceac1c6576b58f057cb56307dbb5a292d1ea508",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Спрайт-лист пиратских воинов в боевых позах.png",
+    "original_name": "Спрайт-лист пиратских воинов в боевых позах.png",
+    "size_bytes": 2173628,
+    "sha256": "c7c69bf26947eafbfd73c8c52c5389691830a729fbb2a52ebe0fb3869c14c81d",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Пиксельный спрайт-лист двух фэнтези-воинов(1).png",
+    "original_name": "Пиксельный спрайт-лист двух фэнтези-воинов(1).png",
+    "size_bytes": 2103846,
+    "sha256": "b592464592a2ca2ffde3276ffbba40806ecca2dc5cb23e8923911f808987ae6d",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "assets/sprites/Пиксельный спрайт-лист двух фэнтези-воинов.png",
+    "original_name": "Пиксельный спрайт-лист двух фэнтези-воинов.png",
+    "size_bytes": 2194763,
+    "sha256": "bde93a1b9ce8b9259acef527b8945bb8f89d87214cdaf1d419d88f0093797f2a",
+    "source": "ChatGPT Library — generated",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "path": "builds/AshMoon-0.5.html",
+    "original_name": "AshMoon-0.5.html",
+    "size_bytes": 11164624,
+    "sha256": "ac35bb092c541187f2200ea759ea8954e79f779ef015637c1079bdf16ffdfb55",
+    "source": "ChatGPT Library — generated"
+  },
+  {
+    "path": "assets/references/3D5CB961-4CCE-4182-A736-97E0D7B45826.jpeg",
+    "original_name": "3D5CB961-4CCE-4182-A736-97E0D7B45826.jpeg",
+    "size_bytes": 731161,
+    "sha256": "7483c8280ffdd293895d2d4781bc6e31429a7876d762b18fd5d18a71227cd79d",
+    "source": "ChatGPT Library — uploaded",
+    "width": 2720,
+    "height": 1530
+  },
+  {
+    "path": "assets/references/D916F33D-929E-4979-8D09-A748B65068DB.webp",
+    "original_name": "D916F33D-929E-4979-8D09-A748B65068DB.webp",
+    "size_bytes": 279678,
+    "sha256": "1608296aebcb82a81461b5f9d312cd5ca3096689251ce52e88901aa510b9a56f",
+    "source": "ChatGPT Library — uploaded",
+    "width": 1536,
+    "height": 864
+  },
+  {
+    "path": "assets/pets/Огненный сокол, нефритовая черепаха и индиговый лис.png",
+    "original_name": "Огненный сокол, нефритовая черепаха и индиговый лис.png",
+    "size_bytes": 2309338,
+    "sha256": "4e0b65931c0bc5ca78b996a20e92622860e0ba556467986fa8455276d0c10208",
+    "source": "ChatGPT Library — generated",
+    "width": 2172,
+    "height": 724
+  },
+  {
+    "path": "builds/AshMoon-0.4.html",
+    "original_name": "AshMoon.html",
+    "size_bytes": 5738190,
+    "sha256": "5b0dd9efa03491a1e2a7b75774c4a611d8ed2918617dcba6283061e73f77ddd4",
+    "source": "ChatGPT Library — generated"
+  },
+  {
+    "path": "assets/sprites/Атлас шестнадцати фэнтезийных ниндзя.png",
+    "original_name": "Атлас шестнадцати фэнтезийных ниндзя.png",
+    "size_bytes": 3644615,
+    "sha256": "b386060aa3744e1ba463887ffd796013f1f36eae69a7747caa5d8db28cbb766e",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "assets/backgrounds/Золотая луна над пагодами в тумане.png",
+    "original_name": "Золотая луна над пагодами в тумане.png",
+    "size_bytes": 2716294,
+    "sha256": "6559dc650a7218aa678064df39090176eaa32c36b36cbc1c87f6db6c9fce8172",
+    "source": "ChatGPT Library — generated",
+    "width": 2022,
+    "height": 778
+  },
+  {
+    "path": "assets/sprites/Четыре чиби-ниндзя в боевых стойках.png",
+    "original_name": "Четыре чиби-ниндзя в боевых стойках.png",
+    "size_bytes": 2471729,
+    "sha256": "6a1e62b8f091a838426ffe026b5d254bddbfec4aff3eb560866acfde3ddeb2c0",
+    "source": "ChatGPT Library — generated",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "path": "builds/AshMoon-0.2.html",
+    "original_name": "AshMoon.html",
+    "size_bytes": 4863915,
+    "sha256": "70c3b688cd74a962c7902979b101c2f1c9011ed860d84f905f474dd0a86812ac",
+    "source": "Ранее сохранённая точная копия версии 0.2"
+  }
+]

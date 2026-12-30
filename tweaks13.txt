@@ -1,0 +1,19 @@
+.journey13 aside b,.journey13 header b{color:inherit}
+#scene .strip13 b{color:white}#scene .strip13 small{line-height:1}
+#scene .count13{color:#3a2016}
+#scene .unit13 .stats13 strong{white-space:nowrap}
+@media(max-width:760px){
+ #scene .strip13 .product13{width:min(73%,38px)}
+ #scene .strip13 small{bottom:0;font:700 9px/10px Arial}
+ #scene .strip13 b{bottom:12px}
+ #scene .strip13>span{height:100%}
+ #scene .unit13 .stats13 strong{font-size:11.5px}
+ #scene .strip13{height:60px}
+ #scene .count13{bottom:calc(10% + 60px)}
+ #scene .unit13 .stats13 small{max-width:41vw}
+ #scene .side{bottom:36%}
+ #scene #petArt,#scene #enemyPet{bottom:32%}
+ #desk .info .quick13 button{font-size:12px;padding:7px}
+ main>header h1{font-size:14px;white-space:nowrap}
+}
+

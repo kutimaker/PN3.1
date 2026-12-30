@@ -1,0 +1,15 @@
+sub('<div id=action>', '<button id="log13" onclick="showLog13()">Журнал</button><div id=action>')
+sub('button:not(#fight):not(#speed):not(#motion10)','button:not(#fight):not(#speed):not(#motion10):not(#log13)')
+sub('<details><summary>Журнал боя','<details id="combatLog13"><summary>Журнал боя')
+sub('function start(){','function showLog13(){const d=$("combatLog13");d.open=!d.open;if(d.open)d.scrollIntoView({block:"nearest"})}\nfunction start(){')
+const root='assets/art13/'
+const url=p=>'url("data:image/webp;base64,'+fs.readFileSync(p).toString('base64')+'")'
+const fields=['огня','ветра','воды','молнии','камня'].map(s=>'арена '+s).concat(Array.from({length:10},(_,i)=>(i*10+1)+'-'+(i*10+10)),['101','235881d5-2a1f-44cd-b87b-a5f055d0c39a'])
+const css=[read('story13.css'),read('interface13.css'),'.product13{background-image:'+url(root+'icons.webp')+'}',...fields.map((s,i)=>'#scene[data-art="'+i+'"]{background-image:'+url(root+s+'.webp')+'}'),...Array.from({length:5},(_,i)=>'.land13-'+i+'{background-image:'+url(root+'map'+i+'.webp')+'}')].join('\n')
+sub('</body>', '<style>'+css+'</style></body>')
+const js=['chapters13.js','runtime13.js','story13.js','combat13.js'].map(read).join('\n')
+sub("draw();window.addEventListener('load'",js+"\ndraw();window.addEventListener('load'")
+fs.writeFileSync('inspect13-out.txt',h.replace(/[a-zA-Z0-9+/]{200,}/g,'_'))
+new (require('vm').Script)(h.slice(h.indexOf('<script>')+8,h.indexOf('</script>')))
+fs.writeFileSync('builds/AshMoon-1.3.html',h.replace(/__blob13_(\d+)__/g,(_,i)=>data[i]))
+console.log('AshMoon 1.3',fs.statSync('builds/AshMoon-1.3.html').size)

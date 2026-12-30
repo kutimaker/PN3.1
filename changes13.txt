@@ -1,0 +1,24 @@
+const second={},ratios=Array(45).fill(0)
+for(const id of [1,2,3,5,6,7,8]){
+ const stem='assets/pets13/'+id
+ second[id]='data:image/webp;base64,'+fs.readFileSync(stem+'.webp').toString('base64')
+ const cells=JSON.parse(read(stem+'.json')).ratios
+ cells.forEach((v,k)=>ratios[3*id+k]=v)
+}
+section('function drawPet12(', 'function familiar(', 'const second13=Object.fromEntries(Object.entries('+JSON.stringify(second)+').map(([k,v])=>[k,loadSheet12(v)])),ratios13='+JSON.stringify(ratios)+'\n'+read('animation13.js')+'\n')
+section(' let frame=t<.08?2:', ' if(spec&&t>=.40', ' const frame=frame13(t,spec)\n')
+sub('t>=.78&&t<.96','t>=.755&&t<.966')
+sub('f<12;f++)drawPet12','f<24;f++)drawPet12')
+sub('>12 кадров</button>','>24 кадра</button>')
+sub('height=600 id=frames12','height=1200 id=frames12')
+sub("let q=clamp10((t-.08)/(ranged?.215:.45)),back=clamp10((t-.74)/.26)", "let q=clamp10((t-.055)/(ranged?.245:.475)),back=clamp10((t-.755)/.245)")
+sub("С каждым этажом враг сильнее. За победу получишь 5 осколков.","101 этаж · За победу получишь 5 осколков, за стража — 13.")
+
+sub("filter=-1;draw();window.scrollTo(0,0)","filter=-1;draw();if(forge&&innerWidth<=760)$('desk').lastElementChild.scrollIntoView({block:'start'});else window.scrollTo(0,0)")
+sub("function changeMode(j){halt();","function changeMode(j){if(busy)return;halt();")
+sub("function switchDesk(f){halt();","function switchDesk(f){if(busy)return;halt();")
+sub("function fuse(){","function fuse(){if(busy||!forge)return;")
+sub("function gallery08(i=g.hero){","function gallery08(i=g.hero){i=valid13(i);")
+section("$('slots').innerHTML=g.skills.map", "$('speed').textContent='×'+g.fast", "")
+
+
