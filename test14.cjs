@@ -3,7 +3,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright')
 const folder=path.join(__dirname,'.tmp13')
 fs.mkdirSync(folder,{recursive:true})
 for(const k of ['TMP','TEMP','TMPDIR'])process.env[k]=folder
-const url=require('node:url').pathToFileURL(path.join(__dirname,'builds/AshMoon-1.4.html')).href
+const version=process.argv[3]==='1.4.1'?'1.4.1':'1.4'
+const url=require('node:url').pathToFileURL(path.join(__dirname,'builds/AshMoon-'+version+'.html')).href
 ;(async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,args:['--disable-background-networking','--no-first-run']})
  try{
@@ -58,7 +59,7 @@ const url=require('node:url').pathToFileURL(path.join(__dirname,'builds/AshMoon-
  return out
  }))
  }
- if(!['ui','power'].includes(suite))await require('./'+suite+'14.cjs')({page,ev,shot,click,assert,fresh})
+ if(!['ui','power'].includes(suite))await require(suite==='controls'?'./controls141.cjs':'./'+suite+'14.cjs')({page,ev,shot,click,assert,fresh})
  assert.deepEqual(errors,[])
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack.slice(0,700));process.exitCode=1})
