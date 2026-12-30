@@ -1,3 +1,7 @@
+# PN3 · AshMoon 1.3.1
+
+Текущая версия — [1.3.1](builds/AshMoon-1.3.1.html). Правила закалки, требования к боссам и команды сборки описаны в [BALANCE_1.3.1.md](docs/BALANCE_1.3.1.md). Ниже сохранена запись об исходной версии 1.3.
+
 # PN3 / AshMoon — handoff
 
 Snapshot copied 2026-12-30. Latest available build in this snapshot: `builds/AshMoon-1.3.html` (open directly in Chrome or Edge). Prior builds are retained. Read `README.md`, `AGENTS.md`, `docs/PROJECT_CONTEXT.md`, `docs/GAME_DESIGN_1.3.md` and `docs/CHAT_HISTORY.md` to recover the development context. README may refer to older builds; use the latest existing version and verify actual behavior before making changes.
