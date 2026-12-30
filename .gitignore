@@ -1,6 +1,7 @@
 chrome08/
 chrome08qa/
 .tmp13/
+.pn3-data/
 # Original ImageGen exports stay local. The game uses frames151.
 /assets151/
 node_modules/

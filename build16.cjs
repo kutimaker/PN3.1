@@ -1,0 +1,111 @@
+// Rebuild from the immutable 1.5.1 LFS object, without parsing base64 as JS.
+const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path')
+process.chdir(__dirname)
+const src=fs.readFileSync('builds/AshMoon-1.5.1.html')
+if(crypto.createHash('sha256').update(src).digest('hex')!=='da776b172be1f3a40769b8c40bb0ac8cc556d355ae83b76fc5791501c3d41958')throw Error('Нужен оригинал 1.5.1')
+const packed=[],ref=s=>'__ASSET16_'+(packed.push(s)-1)+'__'
+const lines=['',...src.toString().replace(/[A-Za-z0-9+/]{200,}/g,ref).split(/\r?\n/)]
+const load=f=>fs.readFileSync(f,'utf8').trim().replace(/\r\n/g,'\n')
+function replace(i,was,now){if(!lines[i].includes(was))throw Error(i+' '+was);lines[i]=lines[i].replaceAll(was,now)}
+function cut(from,to,s=''){lines.fill('',from,to+1);lines[from]=s}
+if(!lines[2336].startsWith('draw();'))throw Error('Смещены строки')
+replace(127,'let g=',"const prior16=(()=>{try{return !!(localStorage.getItem('ashmoon-worlds-v2')||localStorage.getItem('ashmoon-worlds-v1'))}catch{return false}})();let g=")
+replace(127,"localStorage.getItem('ashmoon-worlds-v2')||localStorage.getItem('ashmoon-worlds-v1')","readProfile16()")
+lines[127]="const testing16=location.hash==='#test',saveKey16=testing16?'ashmoon-qa-v16':'ashmoon-worlds-v2',readProfile16=()=>localStorage.getItem(saveKey16)||(!testing16?localStorage.getItem('ashmoon-worlds-v1'):null);"+lines[127]
+replace(128,"localStorage.setItem('ashmoon-worlds-v2',","localStorage.setItem(saveKey16,")
+replace(128,"'Прогресс сохранён в этом браузере'","testing16?'Тестировщик · отдельное сохранение':'Прогресс сохранён в этом браузере'")
+replace(432,"o.legacy||","testing16||o.legacy||")
+replace(139,"$('wallet').innerHTML=","$('wallet').innerHTML=wallet16()+")
+replace(140,"(n,i)=>'<button","(n,i)=>i===2?'':'<button")
+replace(143,'city();','city();decorate16();')
+replace(144,'ch[0]','(duel15?.event?duel15.name:ch[0])')
+replace(144,'ch[1]',"(duel15?.event?'Победа даёт '+duel15.coins+' монет призыва.':ch[1])")
+replace(153,"' из 60'","' из 61'")
+replace(155,'t=promotion15','t=heroMenu16()+promotion15')
+lines[156]='if(i===2)return wardrobe16()'
+lines[161]="if(i===6)t=guide16()"
+lines[166]=''
+cut(311,317)
+lines[323]=" '<span>III ранг</span><button class=\"hot\" onclick=\"wardrobe16()\">Пробудить · '+m[9]+'</button>')+'</div>'"
+replace(171,'if(!checkPreparation()', "if(duel15?.event&&state16.claimed[duel15.key])return continue16();if(!checkPreparation()")
+replace(171,'home=desk=false','home=desk=false;sound16(6)')
+replace(172,'function strike','function strikeBase16')
+replace(182,'tech[s][0]','moveName16(x.i,s)')
+replace(192,'let mult=',"if(s>=0)x.boost*=1+(x.aw16||0)*.045+signature16(x,y,s);let mult=")
+replace(237,"animateMove(","cue16(x,first);animateMove(")
+replace(240,'remember(win);','remember(win);sound16(win?20:21);')
+replace(245,'onclick="continue141()"','onclick="continue16()"')
+replace(245,"win&&!final141?","duel15?.event?'События':win&&!final141?")
+replace(370,'class="gear15"',`class="gear15 '+(o.skin===9?'stars16':'')+'"`)
+replace(436,'11,12,0]','11,12,0,8]')
+replace(444,'setup(applyModel(x,enemy),enemy)','setup(applyModel(x,enemy),enemy);equipHero16(x,enemy)')
+cut(485,493);cut(532,538)
+replace(542,'Три вещи одного грейда.',"'+rates16()+'")
+replace(548,' / 72',' / 80')
+replace(568,"Навыки '+g.skills.length+'/6","Облики")
+replace(568,"Древо · ✧ '+dojo.insight+'","Пробуждение")
+replace(568,'2-й ход · ','Личная техника · ')
+replace(618,'2-й ход · ','Личная техника · ')
+replace(655,'{bench=',"{if(j===0)return wardrobe16();bench=")
+replace(660,'{','{if(bench===0)return wardrobe16();')
+replace(791,'dojo.school<0?native[g.hero]:dojo.school','native[g.hero]')
+cut(802,808);cut(813,820);cut(925,965)
+replace(1415,'{','{clearWing16();')
+replace(1725,'i!==12&&','')
+replace(1821,'skills.every(i=>g.skills.includes(i)&&dojo.ranks[i]>0)','counter16(g.hero,kind)')
+replace(1858,"e.skills.map(i=>tech[i][0]).join(' + ')","'Тактика · '+tactics16[e.kind]")
+replace(1868,'Пара изученных техник снижает силу атак.','Личные техники подходящего героя ослабляют атаки босса.')
+lines[1870]=" '<p>Техники меняются вместе с героем.</p>"+lines[1870].split('</p>')[1]
+lines[1875]=' if(busy)return';lines[1877]=''
+cut(1885,1891)
+replace(1893,'n=journey13.room','n=journey13.room,extra16=win?reward16(e,n):null')
+replace(1896,'repeat?8:',"duel15?.event?48:duel15?.kind==='raid'?55:repeat?8:")
+replace(1896,':3,dust',':0,dust')
+replace(1899,'if(g.xp','while(g.xp')
+lines[1902]='  const quality=drop16(e,n);if(quality>=0){drop=item(Math.floor(Math.random()*8),quality);g.bag.unshift(drop)}'
+lines[1903]='  g.wins++'
+replace(1910,'g.mode===2','g.mode===2&&!duel15?.event')
+replace(1911,"[11,insight,'Учение']","[11,insight,'Мастерство']")
+replace(1914,'icons+gear','icons+(extra16||"")+gear')
+replace(1950,'suit=vault.suits[g.hero]','suit=vault.suits[g.hero]+skinRank16(g.hero)+rank16(g.hero)')
+cut(2107,2116)
+replace(2164,"['Навыки','panel(2)']","['Призыв','summon16()']")
+replace(2165,'crop15(3,199,289,1978,922)','townArt16(state16.village)')
+replace(2168,'sites.map','sites16(sites).map')
+replace(2171,'scene15(3,694+i*174,1358,114,100)',"i===3?'<span class=pet16>'+familiar(g.pet)+'</span>':i===2?'<span class=coin16>✧</span>':scene15(3,694+i*174,1358,114,100)")
+replace(2176,"btn15('Навыки','panel(2)')","btn15('Облики','wardrobe16()')")
+replace(2190,'collections14.map','collections14.slice(0,9).map')
+replace(2199,'if(busy','if(!Number.isInteger(s)||s<0||s>=9||busy')
+cut(2203,2221)
+replace(2289,'skills:d.skills,ranks:d.ranks,','')
+replace(2291,'k=raid?', 'k=d.event?d.factor:raid?')
+replace(2292,'raid?1.3:k','d.event?1+(k-1)*.4:raid?1.3:k')
+replace(2336,'draw();','init16();draw();')
+const assets=['огонь.webp','Песок.webp','вода.webp','воздух.webp','Земля.webp',...Array.from({length:4},(_,i)=>'theme'+i+'.wav')].map(f=>'data:'+(f.endsWith('webp')?'image/webp':'audio/wav')+';base64,'+ref(fs.readFileSync('assets16/'+f).toString('base64')))
+const files=['core','gear','events','wings','ui','online','admin']
+replace(2103,'Автонавыки','Автобой')
+replace(95,'Боевые навыки','Личные техники')
+replace(95,'panel(2)','details16()')
+replace(95,'Изменить','Подробнее')
+replace(171,':not(#log13)',':not(#log13):not(#audio16)')
+replace(1439,"$('flash').textContent=","showWing16(actor,first,delay);$('flash').textContent=")
+
+replace(245,'after6(win)','if(!duel15?.event)after6(win)')
+// Choose the actual slot before resolving effects, for both manual and auto turns.
+replace(176,'let critBonus=',"if(choice===undefined)choice=ready141(x)?-2:x.seal?-1:chooseMove(x);let critBonus=")
+replace(571,'x.count%4===2?1:0','choice===x.skills[5]?1:0')
+lines[2048]='  const move16=ready141(z)?-2:z.seal?-1:chooseMove(z);special(z,target,move16)'
+lines[2049]='  const i=move16<0?-1:move16'
+replace(182,"extra+(s<0?", "(x.cast===1?'':extra)+(s<0?")
+replace(1864,'legends[i][4]',"legends[i][4]+(counter16(i,e.kind)?' · ✓ тактика':'')")
+replace(245,"if(!duel15?.event)after6(win)","if(duel15?.event)halt();else after6(win)")
+replace(550,'packs12[world+1]',"(skin===9?'Призыв':packs12[world+1])")
+replace(2330,"portal15(h.clan?", "btn15('Онлайн-гильдия','network16()')+portal15(h.clan?")
+replace(2141,'area13()',"(duel15?.event?duel15.name:area13())")
+lines[2336]='\nconst media16='+JSON.stringify(assets)+'\n'+files.map(f=>load(f+'16.js')).join('\n')+'\n'+lines[2336]
+let h=lines.slice(1).join('\n').replaceAll('1.5.1</','1.6</').replace('Атлас движений · 1.5.1','Атлас движений · 1.6').replace('</body>','<style>'+load('style16.css')+'</style></body>')
+if(!h.includes('.coin16{'))h+='<style>'+load('style16.css')+'</style>'
+new(require('node:vm').Script)(h.split('<script>')[1].split('</script>')[0])
+fs.mkdirSync('.tmp13',{recursive:true});fs.writeFileSync('.tmp13/check16.txt',h)
+fs.writeFileSync('builds/AshMoon-1.6.html',h.replace(/__ASSET16_(\d+)__/g,(_,i)=>packed[i]))
+console.log('AshMoon 1.6',fs.statSync('builds/AshMoon-1.6.html').size)
