@@ -1,0 +1,16 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path')
+const target=path.resolve(process.argv[2]||'.tmp13/site19'),root=path.resolve(__dirname,'..')
+const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r\n','\n')
+const write=(f,v)=>{const p=path.join(target,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,v)}
+const base=path.join(root,'.tmp13','mobile19')
+for(const f of ['base.html','assets'])fs.cpSync(path.join(base,f),path.join(target,'game',f),{recursive:true})
+for(const f of ['cloud.js','cloud.css','worker.mjs','build.cjs'])write(f,read(path.join(__dirname,f)))
+write('phone19.css',read(path.join(root,'phone19.css')))
+write('drizzle/0000_slots.sql',read(path.join(__dirname,'0000_slots.sql')))
+const server=read(path.join(root,'server19.cjs'))
+write('arena.js',server.slice(server.indexOf('const players='),server.indexOf('const redirect181='))+server.slice(server.indexOf('const user='),server.indexOf('const save='))+server.slice(server.indexOf('const goods='),server.indexOf('const server=http.')))
+write('.gitignore','dist/\nnode_modules/\n.wrangler/\n')
+write('package.json',JSON.stringify({name:'ashmoon-mobile',private:true,type:'module',scripts:{build:'node build.cjs'}},null,2)+'\n')
+const manifest=JSON.parse(read(path.join(target,'.openai/hosting.json')))
+write('.openai/hosting.json',JSON.stringify({...manifest,d1:'DB'},null,2)+'\n')

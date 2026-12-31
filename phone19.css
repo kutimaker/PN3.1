@@ -1,0 +1,90 @@
+/* В портрете оставляем все десять команд по одному разу. Четыре дублирующие
+   кнопки из верхней строки остаются доступными прямо на карте деревни. */
+@media (max-width:540px) and (orientation:portrait){
+  main:has(#town:not([hidden])){width:100%;margin:0;padding:0}
+  #town:not([hidden]) .town17{
+    --quests19:clamp(184px,25dvh,230px);
+    --city19:calc(100% - var(--quests19) - 8px);
+    --start19:clamp(132px,34cqw,165px);
+    --field19:calc(var(--city19) - var(--start19));
+    background:none!important;
+    aspect-ratio:auto;
+    height:calc(100vh - 40px);
+    height:calc(100dvh - var(--sync-height,40px) - env(safe-area-inset-bottom,0px));
+    min-height:max(586px,137cqw);
+    touch-action:manipulation;
+  }
+  #town .town17:has(.tasks17.folded17){--quests19:52px}
+  #town .town17:before{
+    content:"";position:absolute;inset:0 0 auto;height:calc(var(--city19) + 24px);z-index:-1;
+    background:linear-gradient(#07203e87,transparent 23%,transparent 83%,#06142447),var(--scene17) center/cover no-repeat;
+    mask-image:linear-gradient(#000 calc(100% - 30px),transparent);
+  }
+  main:has(#town:not([hidden]))>header{inset:0 2.1% auto auto;width:45%;height:65px;z-index:5}
+  main:has(#town:not([hidden])) #wallet{
+    width:100%;gap:0;max-width:none;display:flex;justify-content:flex-end;align-items:center;
+    font-variant-numeric:tabular-nums;
+  }
+  main:has(#town:not([hidden])) #wallet>*,
+  main:has(#town:not([hidden])) #wallet button{font-size:clamp(12px,3.15cqw,15px);padding:0;line-height:1.18}
+  main:has(#town:not([hidden])) #wallet button{height:38px;min-width:40px;flex:1 1 auto}
+  main:has(#town:not([hidden])) #wallet strong{margin:0 3px;flex:1 1 38%;text-align:center;white-space:nowrap}
+  #town .sky17{display:contents}
+  #town .sky17 .face17{position:absolute;inset:4px auto auto 1%;width:51%;height:62px;z-index:3;font-size:clamp(11.5px,3.1cqw,15px);line-height:1.22;gap:1%}
+  #town .sky17 .face17 .sprite{flex:0 0 auto;width:clamp(44px,13cqw,58px);height:clamp(44px,13cqw,58px)}
+  #town .sky17 .face17>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #town .sky17 .face17 progress{height:7px;margin:4px 0}
+  #town .sky17 .dock17{position:absolute;top:66px;left:0;display:grid;grid-template-columns:repeat(4,1fr);width:66.667%;gap:0}
+  #town .sky17 .dock17 button:nth-child(n+5){display:none}
+  #town .sky17 .map17,#town .town17 .more17{position:absolute;top:66px;left:66.667%;width:16.667%;display:grid;place-items:center}
+  #town .town17 .more17{left:83.334%;font-size:32px;line-height:1}
+  #town .sky17 .dock17 button,#town .sky17 .map17,#town .town17 .more17{height:clamp(60px,16.6cqw,80px)}
+  #town .sky17 .medal18{width:clamp(51px,14.6cqw,72px)}
+  #town .quick17{top:calc(var(--start19) + 4px);left:3%;width:94%;padding:8px;gap:3px;grid-template-columns:repeat(2,minmax(0,1fr));z-index:6;background:#112640d1}
+  #town .quick17 button{font-size:14px;min-height:42px;padding:5px}
+  #town .town17 .place17{width:clamp(52px,14cqw,74px);aspect-ratio:1;display:grid;place-items:center}
+  #town .place17 .medal18{width:100%}
+  #town .place17:after{top:102%;width:6px;height:6px;left:calc(50% - 3px)}
+  #town .town17 .place17[onclick="arena15()"]{left:50%!important;top:calc(var(--start19) + var(--field19)*.15)!important}
+  #town .town17 .place17[onclick="panel(5)"]{left:14%!important;top:calc(var(--start19) + var(--field19)*.25)!important}
+  #town .town17 .place17[onclick="switchDesk(true)"]{left:86%!important;top:calc(var(--start19) + var(--field19)*.25)!important}
+  #town .town17 .place17[onclick="journal()"]{left:32%!important;top:calc(var(--start19) + var(--field19)*.46)!important}
+  #town .town17 .place17[onclick="guild15()"]{left:68%!important;top:calc(var(--start19) + var(--field19)*.46)!important}
+  :root[data-village] #town .town17 :is(.npc17,.traveler17){
+    left:16%;width:29%;top:auto;bottom:calc(var(--quests19) + 17px);transform:translateX(-50%);padding:0;
+  }
+  :root[data-village] #town .town17 .npc1{left:84%}
+  :root[data-village] #town .town17 .traveler17{left:50%;width:36%;bottom:calc(var(--quests19) + 5px)}
+  #town .npc17 span{font-size:clamp(19px,5.5cqw,25px);top:-3%}
+  #town .town17 .bored17:after{font-size:15px}
+  #town .town17 .npc17:before{display:none}
+  #town .town17 .tasks17:is(:not(.expanded17),.expanded17){
+    position:absolute;inset:auto 3% 6px;width:94%;height:var(--quests19);max-height:var(--quests19);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:42px repeat(2,minmax(0,1fr));
+    overflow:hidden;border:3px double #906630;border-radius:10px;
+    background:#fff7dec2;backdrop-filter:blur(3px);
+    box-shadow:inset 0 0 0 1px #fff9dbad,0 2px 6px #24120e40;
+  }
+  #town .town17 .tasks17:not(.folded17) button:not(.fold17){
+    display:flex;align-items:start;flex-direction:column;justify-content:center;
+    padding:4px 9px;font-size:clamp(12px,3.2cqw,15px);line-height:1.15;min-height:0;
+    border-top:1px solid #875b3a61;
+  }
+  #town .town17 .tasks17 button:nth-child(odd):not(.fold17){border-left:1px solid #875b3a61}
+  #town .town17 .tasks17 button :is(b,small,span){
+    display:block;font-size:clamp(11px,2.96cqw,14px);max-width:100%;
+  }
+  #town .town17 .tasks17 button b{
+    font-size:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  #town .town17 .tasks17 button :is(small,span){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  #town .town17 .tasks17 .fold17{
+    display:flex;position:relative;inset:auto;justify-content:center;grid-column:1/-1;gap:9px;height:100%;padding:0;
+  }
+  #town .town17 .tasks17 .fold17 .medal18{width:35px}
+  #town .town17 .tasks17 .fold17 span{font:bold 17px Georgia,serif;display:block}
+  #town .town17 .tasks17 .fold17:after{display:block;right:16px;font-size:21px}
+  #town .town17 .tasks17.folded17{grid-template-rows:1fr}
+  #town .town17 .tasks17.folded17 .fold17:after{content:"+"}
+  #town .town17 :is(.dock17 button,.map17,.place17,.more17,.face17,.npc17,.traveler17):active{scale:.96}
+}

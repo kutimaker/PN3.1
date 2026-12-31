@@ -1,0 +1,50 @@
+const path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright')
+;(async()=>{
+ const {mock,db,url,app,DB}=await require('./preview.cjs')(process.argv[2])
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,args:['--disable-background-networking','--no-first-run']})
+ try{
+  const errors=[]
+  const open=async(w,hash)=>{
+   const page=await browser.newPage({viewport:{width:w,height:w===390?844:900}})
+   page.on('pageerror',e=>{console.error(e.message.slice(0,160),e.stack?.slice(0,260));errors.push(e.message)})
+   page.on('response',r=>{if(r.status()>=400&&r.status()!==409)console.log('HTTP',r.status(),r.url().slice(0,100))})
+   page.setDefaultTimeout(10000)
+   await page.goto(url+hash)
+   return page
+  }
+  const shot=(p,n)=>p.screenshot({path:path.resolve('.tmp13',n+'.png')})
+  const create=async p=>{
+   await p.getByText('Начать игру',{exact:true}).click()
+   await p.locator('.starters16 button').last().click()
+   await p.locator('.villagegrid16 button').nth(2).click()
+   await p.locator('#content .barrow button').first().click()
+   await p.waitForFunction(()=>document.querySelector('#cloudStatus').textContent==='Сохранено')
+  }
+  const a=await open(1320,'#main');await a.waitForSelector('#cloudView[open]');await shot(a,'online-entry');await create(a)
+  const data=p=>p.evaluate(()=>[g.hero,g.lv,g.gold,g.rpg16.village,g.journey13.cleared])
+  const snap=await data(a)
+  await a.evaluate(()=>{g.gold+=173;g.lv=7;draw()})
+  await a.waitForTimeout(1000)
+  const b=await open(390,'#main');await b.waitForSelector('#waiting17');await b.waitForTimeout(1100);await shot(b,'online-phone')
+  assert.deepEqual(await data(b),[snap[0],7,snap[2]+173,2,0])
+  await b.evaluate(()=>{g.xp=99;world17.energy=5;g.fast=4;changeMode(0);start();start()})
+  await b.waitForTimeout(1000);await shot(b,'online-reward')
+  const latest=await data(b);assert.ok(latest[1]>=7)
+  await a.evaluate(()=>{g.gold=1;persist()})
+  await a.waitForSelector('#cloudView[open]');assert.match(await a.locator('#cloudView').innerText(),/другом устройстве/)
+  await a.getByText('Загрузить из облака',{exact:true}).click();await a.waitForSelector('#waiting17')
+  assert.deepEqual(await data(a),latest)
+  const t=await open(390,'#test');await create(t)
+  assert.notEqual((await data(t))[1],latest[1])
+  await t.reload();await t.waitForSelector('#waiting17')
+  assert.equal(await t.evaluate(()=>testing16),true)
+  const res=await app.fetch(new Request(url+'progress/main'),{DB});assert.equal(res.status,401)
+  const other=await app.fetch(new Request(url+'progress/main',{headers:{'oai-authenticated-user-id':'second'}}),{DB})
+  assert.equal((await other.json()).rev,0)
+  const body=JSON.stringify({cmd:'join',name:'Игрок',hero:2})
+  const joined=await app.fetch(new Request(url+'play',{method:'POST',body,headers:{Origin:new URL(url).origin,'Content-Type':'application/json','oai-authenticated-user-id':'local-control'}}),{DB})
+  assert.equal(joined.status,200)
+  console.log('synced',snap,latest,'slots',db.prepare('SELECT slot,rev FROM ashmoon_slots').all(),errors.length)
+  assert.deepEqual(errors,[])
+ }finally{await browser.close();mock.close();db.close()}
+})().catch(e=>{console.error(e.stack?.slice(0,660));process.exitCode=1})

@@ -1,0 +1,20 @@
+body{--sync-height:40px}
+body:not(.playing19){min-height:100dvh;background:linear-gradient(#15233742,#100c1a91),url(./assets/25ce990a364548235f3b1e00.webp) center / cover fixed}
+body:not(.playing19)>main{visibility:hidden}
+#cloudBar{height:var(--sync-height);padding:0 max(12px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;background:#211921;color:#ffdfa3;border-bottom:1px solid #ab7a4c;position:relative;z-index:10}
+#cloudBar strong{font:700 17px Georgia,serif;letter-spacing:.035em}
+#cloudControl{height:38px;display:flex;align-items:center;gap:8px;font-size:14px;border:0;padding:0 5px;background:transparent;color:#ffdfad;box-shadow:none}
+#cloudControl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+#cloudStatus[data-mode=ok]{color:#aee3c3}
+#cloudStatus[data-mode=warn]{color:#ffbc82}
+#cloudView{position:fixed;inset:0;margin:auto;width:min(385px,92vw);max-height:90dvh;overflow:auto;border:1px solid #f3c37c;outline:1px solid #b47442;outline-offset:3px;border-radius:16px;padding:26px 24px;background:radial-gradient(ellipse at 50% -50%,#794335,transparent 75%),linear-gradient(165deg,#39262e,#1c1824);box-shadow:0 12px 48px #1b0e1c9c;text-align:center;color:#fff1d9}
+#cloudView::backdrop{background:#130b1652;backdrop-filter:blur(2px)}
+#cloudView small{font:bold 12px/1.65 Arial;color:#ffcf83;letter-spacing:.08em}
+#cloudView h2{font:bold 27px/1.12 Georgia,serif;margin:10px 0 15px}
+#cloudView p{font:16px/1.4 Arial;color:#ecdbca;margin:12px 0 16px}
+#cloudView button{display:block;width:100%;min-height:46px;margin-top:10px;font:bold 15px/1.3 Arial;border-radius:8px;padding:9px 6px;color:#ffeaca;border:1px solid #a67247;background:#422a28}
+#cloudView button.primary{background:linear-gradient(#db762d,#9c331b);color:#fff;border-color:#ffbb64}
+#cloudView button:hover{filter:brightness(1.18)}
+#cloudView button:active{transform:translateY(1px)}
+@media(min-width:761px){main:has(#town:not([hidden])){width:min(100%,calc((100dvh - 40px)*1.77778))}}
+@media(max-width:760px) and (orientation:landscape){body:has(#town:not([hidden])) #cloudBar{height:34px}main:has(#town:not([hidden])){width:min(100%,calc((100dvh - 34px)*1.77778))}}

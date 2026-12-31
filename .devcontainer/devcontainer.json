@@ -1,0 +1,20 @@
+{
+  "name": "AshMoon 1.9",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git-lfs:1": {
+      "autoPull": false
+    }
+  },
+  "containerEnv": {
+    "GIT_LFS_SKIP_SMUDGE": "1"
+  },
+  "postStartCommand": ["node", ".devcontainer/setup.cjs"],
+  "forwardPorts": [3160],
+  "portsAttributes": {
+    "3160": {
+      "label": "AshMoon 1.9",
+      "onAutoForward": "notify"
+    }
+  }
+}
