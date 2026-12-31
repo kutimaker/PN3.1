@@ -4,6 +4,9 @@ chrome08qa/
 .pn3-data/
 # Original ImageGen exports stay local. The game uses frames151.
 /assets151/
+# Keep raw art, prompts and reference sheets local. Only the UI icon is read at build time.
+/assets19/*
+!/assets19/auto.webp
 node_modules/
 .env
 .env.*

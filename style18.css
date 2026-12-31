@@ -1,0 +1,48 @@
+.medal18{display:block;width:5.55cqw;aspect-ratio:500/540;background-size:544% 283.33333%;background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #27131a7a);transition:scale .2s}
+#town .sky17 :is(.map17,.dock17 button){padding:0}
+#town :is(.place17,.dock17 button,.map17):is(:hover,:focus-visible) .medal18{scale:1.09}
+#town .place17 .medal18{width:4.8cqw}
+#town .town17 .place17{padding:0}
+#town .tasks17 .fold17 .medal18{width:3.6cqw}
+#town .tasks17.folded17 .medal18{width:4.7cqw}
+#town .tasks17 .fold17 span{display:none}
+#town .sky17 .dock17 button:before,#town .map17:before,#town .place17:before{display:none!important}
+#modal:has(.inv18){width:min(830px,96vw)}
+#modal:has(.kennel18){width:min(790px,96vw)}
+.kennel18 .barrow{margin:10px 0}.kennel18 .grid17{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));max-height:38vh;overflow:auto;padding:3px;gap:6px}
+.kennel18 .grid17:has(.petCard18:only-child){grid-template-columns:repeat(3,minmax(95px,1fr))}.kennel18 .grid17>p{grid-column:1/-1}
+.kennel18 .petCard18{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--rank);border-radius:8px;background:linear-gradient(#382532,#211b2a);padding:7px 3px;font-size:13px;min-width:0}
+.petCard18 small,.petCard18 b{color:var(--rank);overflow-wrap:anywhere}
+.kennel18 .chosen18{box-shadow:inset 0 0 0 2px var(--rank);background:#5b3541}
+.kennel18 .slots17 .familiar{display:block;border:0;padding:0;width:59px;height:59px}
+.report18 .familiar{display:block;margin:10px auto;width:118px;height:118px}
+@media(max-width:540px){.kennel18 .grid17,.kennel18 .grid17:has(.petCard18:only-child){grid-template-columns:repeat(3,minmax(0,1fr))}.kennel18 .petCard18{font-size:11px}.kennel18 .barrow button{padding:8px 4px;font-size:12px}.kennel18 .between{flex-wrap:wrap}}
+.tabs18,.fork18>div,.eclipse18>span{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.tabs18 button{border:1px solid var(--rank);padding:8px 3px;background:#201925;color:var(--rank)}
+.tabs18 small{display:block;color:#ffeac6}
+.tabs18 [aria-pressed=true]{background:#534050;box-shadow:inset 0 0 0 2px var(--rank)}
+.inv18 .stamp17{border-color:var(--rank)}.inv18 .grid17>p{grid-column:1/-1}
+.inv18 .grid17{max-height:25vh;overflow:auto}.report18{text-align:center;background:radial-gradient(ellipse at center,#533547,transparent 70%);padding:8px}
+.report18 .sprite,.guard18 .sprite{display:block;margin:auto;width:140px;height:140px;filter:drop-shadow(0 0 9px var(--rank,#ad6647))}
+.report18 strong,.report18 h2{color:var(--rank)}
+.eclipse18{width:100%;padding:9px}.eclipse18>span{grid-template-columns:repeat(8,1fr);font-size:12px}
+.eclipse18 .gear15{display:block;width:46px;height:46px;margin:3px auto}
+#map13 .journey13 header strong{position:static;transform:none;font-size:1.28em;padding:.32em 1.35em}
+#map13 .journey13 header .act18{margin-left:auto;margin-right:1em}
+#map13 .journey13 header button:first-child{margin-right:auto}
+#modal .look16 .sprite{display:block;width:clamp(70px,12vw,115px);height:auto;aspect-ratio:1}
+:root[data-village="1"] #town .npc1{left:64%;top:79%}
+:root[data-village="1"] #town .npc0{left:25%;top:80%}
+.journey13 .fork18{font-size:.9em;color:#673214}.journey13 .fork18>div{grid-template-columns:1fr 1fr;margin-bottom:0}
+.journey13 .fork18 button{white-space:normal;font:inherit;padding:.4em}
+.journey13 aside .chance18{padding:.35em}.journey13 aside{min-height:0;overflow:auto}
+@media(max-width:760px){
+ .medal18{width:7.7cqw}#town .place17 .medal18{width:6.8cqw}
+ #town .tasks17 .fold17 .medal18{width:7cqw}
+ #map13 .journey13 header{display:grid;grid-template-columns:auto 1fr auto;text-align:center}
+ #map13 .journey13 header strong{grid-column:1/-1;grid-row:1;font-size:1.05em}
+ #map13 .journey13 header .act18{margin:auto}
+ .tabs18{grid-template-columns:repeat(2,1fr)}.eclipse18>span{grid-template-columns:repeat(4,1fr)}
+ .inv18 .slots17{display:grid;grid-template-columns:repeat(3,1fr)}.inv18 .slots17 b{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.medal18{transition:none}}
