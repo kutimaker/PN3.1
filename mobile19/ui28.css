@@ -1,0 +1,27 @@
+/* Shared town markers and collection book */
+button.red28{overflow:visible!important}
+:is(.quick17,.dock17,.tasks17,#nav,#modal,#desk,#cloudBar) button.red28:not(.place17,.more17,.npc17){position:relative}
+#town .town17 .sky17 .dock17 button.red28:before,#town .town17 .place17.red28:before,button.red28:before{content:""!important;position:absolute!important;display:block!important;top:1px!important;right:3px!important;left:auto!important;bottom:auto!important;width:9px!important;height:9px!important;box-sizing:border-box;background:linear-gradient(135deg,#ff9188,#fa102a 50%,#ab0015)!important;transform:rotate(45deg)!important;border:1px solid #ffedb5!important;border-radius:1px;box-shadow:0 0 2px 1px #7c1322,0 0 6px #e4241a;pointer-events:none;z-index:9}
+#town .dock17 button.red28:before,#town .place17.red28:before{top:8%!important;right:9%!important;width:clamp(8px,1vw,14px)!important;height:clamp(8px,1vw,14px)!important}
+#town .quick17{max-height:77%;overflow-y:auto}
+#town .town17 .traveler17:has(.title28){clip-path:none;overflow:visible!important}
+#town .title28{position:absolute;z-index:3;left:50%;top:4%;transform:translateX(-50%);width:max-content;max-width:150%;color:#ffed9d;font:bold clamp(10px,1.3vw,17px) Georgia,serif;text-shadow:1px 1px 2px #250c04,-1px -1px 2px #250c04,0 0 5px #250c04;pointer-events:none}
+#modal:has(.album28){width:min(930px,97vw)}
+.album28 p{color:#fff1d5!important}.album28{color:#fff0d1;text-align:center}.album28 details{margin:8px 0}
+.total28,.filters28{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.total28{background:#23182ae3;border-block:1px solid #b27b4d;padding:10px 4px;color:#ffd780;column-gap:17px}
+.filters28 button{padding:6px 8px;font-size:12px}
+.pages28{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,45%),1fr));gap:8px;padding:5px 0}
+.pages28.badges28{grid-template-columns:repeat(auto-fit,minmax(min(180px,45%),1fr))}
+.pages28 article{display:flex;min-width:0;flex-direction:column;gap:5px;align-items:center;justify-content:space-between;padding:9px 5px;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--ink) 18%,#362237),#211723 82%);border:1px solid var(--ink);border-radius:9px;font-size:12px}
+.pages28 article b,.pages28 article small{color:var(--ink);overflow-wrap:anywhere}
+.pages28 article progress,.pages28 article button{width:95%;font-size:12px;padding:5px 2px}
+.portrait28{height:75px;width:100%;display:grid;place-items:center}
+#modal .portrait28 :is(.sprite,.pet12,canvas,img){position:static;transform:none;display:block;width:72px;height:72px;object-fit:contain;max-width:100%;animation:none}
+.dormant28 .portrait28{filter:grayscale(1);opacity:.56}
+.ranked28 #route,.ranked28 #nav,.ranked28 #story{display:none!important}
+#matchbar28{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffdd93;padding:5px 0;font-size:clamp(11px,1.3vw,16px)}
+#names28{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#matchbar28 button{padding:6px 10px}
+@media(min-width:761px){#scene #hud .controls141{bottom:12.4%;left:22%;width:6%;z-index:12}}
+.summary28{text-align:center}.summary28 .sprite{width:100px;height:100px;display:inline-block}

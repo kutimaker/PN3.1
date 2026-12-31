@@ -1,4 +1,35 @@
-## AshMoon 1.9 · Пробуждение и новые боссы
+# AshMoon · Сетевая арена
+
+## Полная версия для проверки на компьютере
+
+Нужны Node.js 24 и Git LFS. Запустите из корня проекта в PowerShell или Bash.
+
+```sh
+git lfs pull --include="builds/AshMoon-1.9.html"
+node buildWeb19.cjs
+node -e "const f=require('node:fs');f.mkdirSync('.tmp13/online/.openai',{recursive:true});f.writeFileSync('.tmp13/online/.openai/hosting.json','{}')"
+node mobile19/prepare.cjs .tmp13/online --original
+node .tmp13/online/build.cjs
+node mobile19/preview.cjs .tmp13/online --friends
+```
+
+Откройте [локальную игру](http://127.0.0.1:3191/). Для проверки дуэли зарегистрируйте два тестовых профиля в разных браузерах, откройте в обоих рейтинг и нажмите «Без НПС». При остановке локального сервера временная база удаляется. Используйте отдельные тестовые пароли. [Описание механик и мобильной сборки](docs/MOBILE_DEV.md).
+
+## Базовая версия · Путь мастера
+
+В текущей игре есть сезонные задания, подземелья и испытания после 250-й комнаты. Для запуска из корня репозитория нужны Node.js 24 и Git LFS.
+
+```sh
+git lfs pull --include="builds/AshMoon-1.9.html"
+node buildWeb19.cjs
+node village20/server.cjs
+```
+
+[Обычная игра](http://127.0.0.1:3160/#main) · [Тестовая игра](http://127.0.0.1:3160/#test) · [Развитие героя, аккаунты и тесты](release21/README.md) · [Мобильная версия](docs/MOBILE_DEV.md)
+
+Адрес 127.0.0.1 работает только на устройстве, где запущен сервер. Сохранения и база пользователей исключены из Git.
+
+## Архив AshMoon 1.9 · Пробуждение и новые боссы
 
 [Основная игра](builds/AshMoon-1.9.html) · [Тестовый профиль](builds/AshMoon-Test-1.9.html)
 

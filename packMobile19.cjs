@@ -16,9 +16,12 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,24)
    if(!name.endsWith('.wav')){
     const {width:w,height:h}=await sharp(buf).metadata(),sheet=w===1920&&h===1600
     const thumb=w===2048&&h===2048
-    const size=sheet?1152:thumb?256:w===1248?936:w===2720?1600:w
-    const picture=await sharp(buf).resize(size).webp({quality:sheet?76:80,alphaQuality:80,effort:3}).toBuffer()
+    // Keep character and companion atlases byte-for-byte. A second encode blurs line art.
+    if(!sheet&&w!==1248&&!(w===1374&&h===1145)){
+    const size=thumb?256:w===2720?1600:w
+    const picture=await sharp(buf).resize(size).webp({quality:80,alphaQuality:80,effort:3}).toBuffer()
     if(picture.length<buf.length){buf=picture;dest=hash(buf)+'.webp'}
+    }
    }
    total+=buf.length
    fs.writeFileSync(path.join(out,'assets',dest),buf)

@@ -10,8 +10,12 @@
     "GIT_LFS_SKIP_SMUDGE": "1"
   },
   "postStartCommand": ["node", ".devcontainer/setup.cjs"],
-  "forwardPorts": [3160],
+  "forwardPorts": [3161, 3160],
   "portsAttributes": {
+    "3161": {
+      "label": "AshMoon · телефон",
+      "onAutoForward": "notify"
+    },
     "3160": {
       "label": "AshMoon 1.9",
       "onAutoForward": "notify"

@@ -1,0 +1,103 @@
+'use strict'
+const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright')
+process.env.PN3_TEST='1'
+;(async()=>{
+ const port=3197
+ const server=require('./server.cjs')(port)
+ await new Promise(done=>server.listen(port,'127.0.0.1',done))
+ let browser
+ try{
+  browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true,args:['--disable-background-networking']})
+  const p=await browser.newPage({viewport:{width:1366,height:820}}),errors=[]
+  p.setDefaultTimeout(5500)
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack.slice(0,270))})
+  const ev=(f,d)=>p.evaluate(f,d),click=s=>p.locator(s).first().click(),wait=ms=>p.waitForTimeout(ms)
+  const shot=async n=>{await wait(250);await p.screenshot({path:path.resolve('.tmp13/street'+n+'.png')})}
+  const close=()=>ev(()=>$('modal').close())
+  await p.goto('http://127.0.0.1:'+port+'/#test')
+  await click('.starters16 button:nth-child(8)');await click('.villagegrid16 button:nth-child(2)');await click('#content .barrow button')
+  await ev(()=>{g.hero=109;world17.skins[109]=3;draw()})
+  await p.waitForFunction(()=>document.querySelectorAll('.town17 canvas[data-pose]').length>=4)
+  await shot('Town')
+  const frames=await ev(async()=>{
+   const sets=[0,1,2,3].map(()=>new Set())
+   for(let n=0;n<28;n++){
+    document.querySelectorAll('.npc17 canvas,#waiting17').forEach((c,i)=>sets[i].add(c.dataset.pose))
+    await new Promise(d=>setTimeout(d,95))
+   }
+   return sets.map(s=>s.size)
+  })
+  console.log('idle',frames);assert.ok(frames.every(n=>n>=3))
+  await click('.npc2');await p.waitForSelector('#patrol20')
+  assert.equal(await p.locator('#patrol20 li').count(),10)
+  assert.equal(await ev(()=>seasonState20()[0].progress.visit),1)
+  await shot('Day')
+  const gold=await ev(()=>g.gold)
+  await click('.collect20')
+  await ev(()=>claim20(0,-1,day16()))
+  assert.equal(await ev(()=>g.gold),gold+50)
+  await click('.period20 button:last-child')
+  assert.equal(await p.locator('#patrol20 li').count(),10)
+  await close()
+  await click('.npc0');await p.waitForSelector('#modal[open]')
+  assert.match(await p.locator('#title').innerText(),/Трактир/)
+  await ev(()=>{snack17(0,false);snack17(0,true)})
+  assert.equal(await ev(()=>seasonState20()[0].progress.meal),1)
+  await close()
+  await click('.npc1');await p.waitForSelector('#modal[open]')
+  assert.match(await p.locator('#title').innerText(),/Почтальон/)
+  await close()
+  await p.keyboard.down('ArrowLeft');await wait(340);await p.keyboard.up('ArrowLeft')
+  await wait(120)
+  const before=await ev(()=>streetX20)
+  await p.locator('.ground20').click({position:{x:110,y:130}})
+  await wait(1300);assert.ok(await ev(()=>streetX20)<before-5)
+  await ev(()=>{g.fast=4;changeMode(0);start();start()})
+  await p.waitForSelector('#modal[open]')
+  console.log('battle',await ev(()=>[$('title').textContent,seasonState20()[0].progress]))
+  await ev(()=>goHome())
+  await p.setViewportSize({width:390,height:844})
+  await ev(()=>{streetX20=40;state16.village=2;draw()})
+  await shot('Phone')
+  await click('.tasks17 button:nth-child(4)');await shot('List')
+  await click('.collect20')
+  await p.waitForSelector('#patrol20[data-host="1"]')
+  await shot('Host')
+  await close()
+  await ev(()=>events16());await click('.tabs15 button[onclick="season20()"]')
+  await p.waitForSelector('#patrol20')
+  await click('#patrol20 button[onclick*="Сюжет"]')
+  await p.waitForSelector('#map13[open]')
+  await ev(()=>closeStory13())
+  await ev(()=>{state16.coins=11;spin16(10)})
+  assert.equal(await ev(()=>seasonState20()[1].progress.wish),10)
+  await close()
+  await ev(()=>{goHome();fight15(2,rival15(0));if(busy)start()})
+  assert.equal(await ev(()=>seasonState20()[0].progress.arena),1)
+  await ev(()=>goHome())
+  const end=await ev(()=>{
+   for(const q of orders20.flat())record20(q[0],q[2])
+   season20(0,true)
+   const d=day16(),w=week16()
+   claim20(0,-1,d);claim20(0,-1,d)
+   season20(1,true);claim20(1,-1,w)
+   const done=seasonState20().map(p=>p.claimed.length)
+   persist();return done
+  })
+  assert.deepEqual(end,[10,10]);await p.reload();await p.waitForSelector('#waiting17')
+  assert.deepEqual(await ev(()=>seasonState20().map(p=>p.claimed.length)),end)
+  const reset=await ev(()=>{
+   const now=Date.now,base=day16(),monday=(week16()*7-3)
+   const week=(week16()+1)*7-3
+   Date.now=()=>week*86400000+1
+   const first=seasonState20().map(p=>p.claimed.length)
+   record20('story',2)
+   Date.now=()=>(week+1)*86400000+1
+   const second=seasonState20().map(p=>p.progress.story||0)
+   Date.now=now;return [first,second]
+  })
+  assert.deepEqual(reset,[[0,0],[0,2]])
+  assert.deepEqual(errors,[])
+  console.log('OK',end,reset)
+ }finally{await browser?.close();server.close()}
+})().catch(e=>{console.error(e.stack.slice(0,850));process.exitCode=1})

@@ -42,7 +42,7 @@ function launch() {
     child.removeAllListeners('exit')
     child.disconnect()
     child.unref()
-    console.log('AshMoon 1.9 запущена. Откройте порт 3160 на вкладке Ports.')
+    console.log('AshMoon 1.9 запущена. Игра для телефона готовится на порту 3161. Оставьте оба порта закрытыми (Private).')
   })
 }
 
@@ -52,6 +52,9 @@ if (process.env.CODESPACES !== 'true') {
 } else if (process.argv[2] === '--serve' && process.send) {
   const server = require('../server19.cjs')
   server.listen(port, host, () => process.send('ready'))
+  if (process.env.CODESPACE_NAME && process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN) {
+    require('./mobile.cjs')().catch(err => console.error('Мобильная версия не запущена', err.message))
+  }
 } else if (process.argv[2] === '--rebuild') {
   ensureHtml('1.8.1')
   execFileSync(process.execPath, ['build19.cjs'], { cwd: root, stdio: 'inherit' })

@@ -5,6 +5,7 @@ const game=path.join(__dirname,'builds/AshMoon-1.9.html')
 const file=path.join(__dirname,process.env.PN3_TEST?'.tmp13':'.pn3-data',process.env.PN3_TEST?'online-test16-'+randomUUID()+'.json':'online16.json')
 fs.mkdirSync(path.dirname(file),{recursive:true})
 const db=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{players:{},guilds:[],market:[],matches:[],season:-1}
+const league21=require('./release21/league.cjs')
 const players=()=>Object.values(db.players)
 const redirect181=i=>i===12||i===13?0:[3,11,0,1,7][i-62]??i
 if(!db.roster19){
@@ -25,6 +26,7 @@ function resetSeason(){
 }
 function resolve(m,loser){
  const winner=user(m.ids.find(id=>id!==loser)),lost=user(loser)
+ if(typeof league21!=='undefined')league21.win(db,winner)
  winner.score+=20;lost.score=Math.max(0,lost.score-12);winner.gold+=12;winner.wins++
  winner.items[winner.wins%4]++
  winner.msg='Победа · +20 рейтинга, +12 монет и реликвия';lost.msg='Поражение · −12 рейтинга'
@@ -46,6 +48,7 @@ function act(token,d){
  let m=db.matches.find(x=>x.id===p.match)
  if(m&&Date.now()>m.deadline){resolve(m,m.turn);m=null}
  const c=db.guilds.find(x=>x.name===p.clan)
+ const league=typeof league21==='undefined'?null:league21.play(db,p,d,check)
  if(cmd==='clan'){
   check(!c&&valid(d.name),'Введите название от 2 до 18 букв')
   if(!db.guilds.some(x=>x.name===d.name))db.guilds.push({name:d.name,hp:300,level:1,hits:{}})
@@ -81,6 +84,7 @@ function act(token,d){
  if(cmd==='accept'){
   const q=user(p.invite?.id)
   check(q&&p.invite.until>Date.now()&&!m&&!q.match)
+  if(typeof league21!=='undefined')league21.enter(db,p,q,check)
   p.invite=null;m={id:randomUUID(),ids:[q.id,p.id],names:[q.name,p.name],heroes:[q.hero,p.hero],turn:q.id,hp:[120,120],mana:[0,0],block:[0,0],deadline:Date.now()+60000,log:[]}
   db.matches.push(m);p.match=q.match=m.id
  }
@@ -96,7 +100,7 @@ function act(token,d){
   if(m.hp[b]<=0||m.log.length>=80){resolve(m,m.hp[b]<=m.hp[a]?q.id:p.id);m=null}
  }
  if(cmd!=='state'||lastSeason!==db.season||m===null)save()
- return {token:cmd==='join'?token:undefined,p,m,c:db.guilds.find(x=>x.name===p.clan),guilds:db.guilds.map(x=>x.name),season:db.season,market:db.market,players:players().sort((a,b)=>b.score-a.score).map(({id,name,hero,score,clan,seen,match})=>({id,name,hero,score,clan,online:seen>Date.now()-18000,free:!match}))}
+ return {token:cmd==='join'?token:undefined,league,p,m,c:db.guilds.find(x=>x.name===p.clan),guilds:db.guilds.map(x=>x.name),season:db.season,market:db.market,players:players().sort((a,b)=>b.score-a.score).map(({id,name,hero,score,clan,seen,match})=>({id,name,hero,score,clan,online:seen>Date.now()-18000,free:!match}))}
 }
 const server=http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff')
@@ -105,7 +109,23 @@ const server=http.createServer(async(req,res)=>{
  res.setHeader('Content-Type','application/json')
  try{
   let body='';for await(const chunk of req){body+=chunk;check(body.length<4096)}
-  res.end(JSON.stringify(act(req.headers['x-pn3'],JSON.parse(body))))
+  const data=JSON.parse(body)
+  if(req.account21){
+   const profile=req.account21
+   db.accounts??={}
+   let token=db.accounts[profile.id]
+   if(!token){
+    const name=players().some(x=>x.name.toLowerCase()===profile.label.toLowerCase())?'Игрок '+profile.id.slice(0,8):profile.label
+    token=act(null,{cmd:'join',name,hero:profile.hero}).token
+    db.accounts[profile.id]=token;save()
+   }
+   const answer=act(token,data.cmd==='join'?{cmd:'state'}:data)
+   delete answer.token;res.end(JSON.stringify(answer))
+  }else{
+   if(req.origin21)check(data.cmd!=='join'&&Object.hasOwn(db.players,req.headers['x-pn3']),'Войдите в аккаунт')
+   check(!Object.values(db.accounts||{}).includes(req.headers['x-pn3']))
+   res.end(JSON.stringify(act(req.headers['x-pn3'],data)))
+  }
  }catch(e){res.statusCode=400;res.end(JSON.stringify({error:/^[А-ЯЁ]/.test(e.message)?e.message:'Некорректный запрос'}))}
 })
 if(require.main===module)server.listen(Number(process.env.PORT||3160),process.env.HOST||'127.0.0.1',()=>console.log('AshMoon ·',server.address()))

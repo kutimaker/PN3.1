@@ -1,0 +1,31 @@
+#town .town17 button.gate21{background:transparent;position:absolute;left:6.4%;top:34%;transform:translate(-50%,-50%);border:0;box-shadow:none;z-index:2;display:grid;place-items:center;padding:0;min-width:44px;min-height:44px;filter:drop-shadow(0 2px 3px #1b172ca8)}
+#town .town17 .gate21 svg{height:clamp(34px,4cqw,65px);width:clamp(34px,4cqw,65px);transition:transform .2s}
+#town .gate21:hover svg{transform:translateY(-3px)}
+#town .gate21 span{font:bold clamp(10px,.96cqw,15px) Georgia;color:#fff2c5;text-shadow:0 1px 2px #20111a,0 -1px 2px #20111a,1px 0 1px #20111a,-1px 0 1px #20111a}
+#town .traveler17:before{content:"";position:absolute;inset:81% 32% 12%;border-radius:100%;background:radial-gradient(ellipse,#23152072,transparent 72%);transition:box-shadow .18s}
+#town .traveler17.feint21:before{box-shadow:0 0 10px 2px #ffe893a6,inset 0 0 4px #fff3b8bf}
+#town #waiting17{position:relative}
+#modal:has(#caves21),#modal:has(.brief21){border:1px solid #daa467;border-radius:14px;background:linear-gradient(145deg,#253549,#141b2a 54%,#1c202f);color:#faf0df;max-height:93dvh;padding:16px;overflow:auto;scrollbar-width:thin;scrollbar-color:#a38255 #182133}
+#modal:has(#caves21){width:min(920px,96vw)}
+#modal .brief21,#modal .cave21{font:15px/1.4 Arial;color:#f9eddb;text-align:left}
+#modal .brief21{margin:12px 0}
+#modal .brief21 h2,#modal .brief21 h3,#modal .cave21 h3{color:#fff3d6;margin:5px 0;font-family:Georgia,serif}
+#modal .brief21 small,#modal .cave21 small{color:#ffd58e;letter-spacing:.08em;font-size:11px;font-weight:bold}
+#modal .brief21 progress{width:100%;accent-color:#77e2bc}
+#modal .caveGrid21{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#modal .cave21{display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #977954;border-radius:10px;background:#1d2a3c;overflow:hidden}
+#modal .cave21 header{display:flex;position:static;align-items:center;margin:-12px -12px 6px;padding:14px 6px;gap:6px;background:linear-gradient(90deg,#12203969,#152034ec 49%),var(--place) center/cover;min-height:119px;color:#f6e6b8}
+#modal .cave21 header .sprite{width:32%;flex-shrink:0}
+#modal .cave21 p{margin:0 0 5px;color:#ede1d0;font-size:14px}
+#modal .cave21 p:nth-of-type(2){margin-top:auto;font-weight:bold}
+#modal :is(.cave21,.brief21) button{background:#304a62;color:#fff0d6;border:1px solid #68849a;padding:8px;border-radius:7px;min-height:40px;font-size:14px}
+#modal :is(.cave21,.brief21) button.hot{background:linear-gradient(#ffce7a,#e8a445);color:#48240f;border-color:#ffdeaa;text-shadow:none}
+#modal .pieces21{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#modal .pieces21>span{display:grid;justify-items:center;gap:6px;font-size:12px}
+#modal .pieces21 .gear15{width:54px;height:54px}
+#modal .boss21{float:right;width:90px;margin:0 0 8px 8px}
+#modal .boss21 .sprite{width:100%;filter:drop-shadow(0 0 9px #ef997f70)}
+#account21 input{width:100%;border:1px solid #ae9168;background:#101c2d;color:#fff;padding:10px;border-radius:6px;font-size:16px;margin:4px 0 12px}
+#account21 #status21{color:#ffcf86}
+@media(max-width:720px){#modal .caveGrid21{grid-template-columns:1fr}#modal .cave21 header{min-height:90px}#modal .cave21 header .sprite{max-width:80px}}
+@media(max-width:540px) and (orientation:portrait){#town .town17 button.gate21{left:50%;top:calc(var(--start19) + var(--field19)*.37)}}

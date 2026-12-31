@@ -98,6 +98,8 @@ patch('ctx.drawImage(extra10[i],0,1100,1320,1100)',`const pair19=[needSheet19(ex
   return
  }
  ctx.drawImage(extra10[i],0,1100,1320,1100)`)
+html=require('./village20/install.cjs')(html)
+html=require('./release21/install.cjs')(html)
 new vm.Script(html.split('<script>')[1].split('</script>')[0])
 const file=path.join(out,'index.html')
 fs.writeFileSync(file+'.tmp',html)

@@ -1,0 +1,35 @@
+#modal:has(#school22){width:min(620px,96vw);padding:clamp(12px,3vw,22px);background:linear-gradient(148deg,#273d52,#122032 55%,#211d31);border-color:#cfa86c}
+#modal #school22{margin:12px 0 0;font:15px/1.43 Arial,sans-serif}
+#school22 .top22,#school22 .arena22{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#modal #school22 h2{font-size:clamp(19px,4vw,24px);line-height:1.15}
+#school22 .bank22{flex-shrink:0;text-align:right;font-size:13px;color:#e4d9c7}
+#school22 .bank22 b{display:block;color:#ffda82;font-size:17px}
+#school22 .tabs22{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+#school22 .lessons22{display:grid;gap:8px;margin-bottom:12px}
+#school22 .lesson22{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(118px,31%);gap:13px;align-items:center;background:linear-gradient(90deg,#30455b86,#0e18264a);border:1px solid #526171;border-left:3px solid var(--ink);border-radius:10px;padding:12px}
+#school22 .lesson22 svg{width:100%;height:auto;aspect-ratio:1;padding:6px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;background:#101c2a94;border-radius:50%}
+#school22 .lesson22 b{color:var(--ink);font:700 17px Georgia}
+#school22 .lesson22 span{font-size:13px;line-height:1.2;color:#f6ede0;display:block}
+#school22 .runes22{display:flex;gap:3px;margin:7px 0}
+#school22 .runes22 i{width:9%;height:6px;background:#111c2b;border:1px solid #5b6c7f;border-radius:2px}
+#school22 .runes22 i:nth-child(6){margin-left:5px}
+#school22 .runes22 i.lit22{background:var(--ink);border-color:var(--ink)}
+#modal #school22 button:disabled{opacity:.72;cursor:default}
+#school22 .route22{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 10px;text-align:center;font-size:13px}
+#school22 .route22 span{padding:5px 0;border-bottom:2px solid #657282;color:#c1c8d1}
+#school22 .route22 b{display:block}
+#school22 .route22 .here22{color:#ffda89;border-color:currentColor;background:#e4a75713}
+#school22 .route22 .done22,#modal .good22{color:#91e6bc;border-color:currentColor}
+#school22 .arena22{min-height:145px;padding:10px 18px;background:linear-gradient(90deg,#071629f5 0%,#142339bc 52%,#19233810),var(--land) center 53%/cover;border:1px solid #b6966a;border-radius:10px;text-shadow:1px 2px 2px #061427}
+#school22 .arena22 .sprite{width:29%;max-width:130px;flex-shrink:0;filter:drop-shadow(0 5px 5px #07111d88)}
+#school22 .arena22 b{color:#a5ddff}
+#school22 .prize22{background:#121f30;border:1px solid #7c6f59;color:#ffdc93;border-radius:8px;padding:10px 12px;text-align:center;font-weight:bold}
+@media(max-width:540px){
+ #modal #school22{font-size:14px}
+ #school22 .lesson22{grid-template-columns:30px minmax(0,1fr) 102px;gap:7px;padding:10px 8px}
+ #school22 .lesson22 svg{padding:3px}
+ #modal #school22 .lesson22 button{font-size:13px;padding:6px}
+ #school22 .route22{font-size:12px}
+ #school22 .arena22{min-height:124px;padding:8px 12px}
+ #school22 .arena22 .sprite{width:36%}
+}

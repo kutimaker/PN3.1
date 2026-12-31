@@ -1,0 +1,61 @@
+#town .town17 .ground20{position:absolute;inset:68% 0 0;cursor:crosshair;z-index:0;touch-action:pan-y}
+#town .marked20:after{content:"";position:absolute;left:var(--at);bottom:var(--mark-y,13%);width:5cqw;height:1.45cqw;transform:translateX(-50%);border-radius:50%;background:#ffdc7170;border:2px solid #fff1ab;box-shadow:0 0 9px #ec882d}
+#town .town17 .traveler17{left:var(--walk-x,43%)!important;top:var(--walk-y,81%)!important;width:calc(19% * var(--walk-scale,1));z-index:1;touch-action:pan-y;cursor:grab;clip-path:inset(4% 14% 2%)}
+#town .town17 .traveler17:active{cursor:grabbing}
+#town .town17 .npc17{z-index:2;width:13%;top:80%!important}
+#town .town17 .npc0{left:18%!important}
+#town .town17 .npc1{left:66%!important}
+#town .town17 .npc2{left:85%!important;top:82%!important}
+#town .town17 .npc2:hover:before{display:none}
+#town .npc2 span.seal20{display:flex;align-items:center;gap:.33em;white-space:nowrap;top:-3%;color:#fff1c4;background:linear-gradient(#334e63,#1b2b40);border:1.5px solid #f6d087;box-shadow:0 2px 5px #2519237d;border-radius:2em;font:bold clamp(11px,1.1cqw,17px) Georgia;padding:.2em .62em .23em .32em;text-shadow:0 1px 1px #251923}
+#town .seal20 svg{width:1.38em;height:1.38em;stroke:#fff0af;stroke-width:1.3}
+#town .npc2 span.lit20{background:linear-gradient(#a14623,#732016);color:#fffadc;box-shadow:0 0 0 2px #7b361e,0 0 12px #ffce46}
+#town .town17 .tasks17{z-index:3}
+#town .town17 .npc17 canvas,#waiting17{pointer-events:none}
+@media(max-width:540px) and (orientation:portrait){
+ :root[data-village] #town .town17 .traveler17{width:30%;top:auto!important;bottom:calc(var(--quests19) + 4px)}
+ :root[data-village] #town .town17 .npc17{top:auto!important;width:23%;bottom:calc(var(--quests19) + 30px)}
+ #town .town17 .npc0{left:12%!important}
+ #town .town17 .npc1{left:62%!important}
+ #town .town17 .npc2{left:87%!important}
+ #town .npc2 span.seal20{font-size:11px;top:-11%;padding:.18em .38em}
+ #town .town17 .ground20{top:calc(var(--city19) - 38cqw);bottom:var(--quests19)}
+ #town .marked20:after{width:10cqw;height:3cqw;bottom:9%}
+}
+#modal:has(#patrol20){width:min(650px,96vw);max-height:93dvh;padding:16px;overflow:auto;border:1px solid #daa467;border-radius:14px;background:linear-gradient(145deg,#253549,#141b2a 54%,#1c202f);color:#faf0df;scrollbar-color:#a38255 #182133;scrollbar-width:thin}
+#modal:has(#patrol20) #title{color:#ffedce;font:bold 21px Georgia,serif}
+#patrol20{font:15px/1.32 Arial,sans-serif;color:#f9edd8;text-align:left}
+#patrol20 .banner20{background:linear-gradient(90deg,#102436f7,#142339a3 55%,#27213b20),var(--village) center 54%/cover;border:1px solid #b19462;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:18px 15px;margin:12px 0}
+#patrol20 .banner20 small{letter-spacing:.13em;font-weight:bold;font-size:11px;color:#f7cd84}
+#patrol20 h2{font:bold clamp(21px,4vw,29px)/1.12 Georgia;color:#fff7dd;margin:5px 0}
+#patrol20 p{margin:0;color:#ffdc94;font-size:14px}
+#patrol20 button{background:#2b4159;border:1px solid #627892;border-radius:7px;color:#fff4df;font:bold 14px Arial;min-height:40px;box-shadow:none;padding:7px 12px}
+#patrol20 button:hover:not(:disabled){filter:brightness(1.17)}
+#patrol20 .collect20,#patrol20 .earned20 button{background:linear-gradient(#ffca70,#eb9e38);border:1px solid #ffd789;color:#48240f;text-shadow:none;box-shadow:0 2px 0 #8b4b23}
+#patrol20 .collect20{min-width:126px}
+#patrol20 .period20{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#patrol20 .period20 button[aria-pressed=true]{background:#faebc7;color:#372116;border-color:#edbc70}
+#patrol20 .reset20{display:flex;align-items:center;justify-content:space-between;color:#b9cde4}
+#patrol20 .reset20 button{background:none;border:0;color:#ffd388;padding:0}
+#patrol20 ol{display:grid;gap:6px;padding:0;margin:0;max-height:47dvh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#patrol20 li{display:grid;grid-template-columns:1fr 122px;align-items:center;gap:15px;list-style:none;background:#233046;border:1px solid #3e5068;border-radius:8px;padding:10px 13px}
+#patrol20 li.earned20{background:linear-gradient(100deg,#394544,#213342);border-color:#bea36d}
+#patrol20 li.taken20{background:#1d2938;color:#adbfcd}
+#patrol20 .taken20 button{background:none;color:#92dfbd;border:none;opacity:1}
+#patrol20 li small{color:#f6cb87;font-size:13px}
+#patrol20 .meter20{display:flex;gap:10px;align-items:center;color:#c9d7e7;font-size:12px;font-variant-numeric:tabular-nums;margin:3px 0}
+#patrol20 progress{width:100%;flex:1;height:7px;accent-color:#55c8b4}
+#patrol20 footer{font-size:13px;color:#b6cada;padding:10px 0 0;display:block;margin:0}
+#patrol20 .paid20{color:#acffdb;padding:8px 9px;background:#173e3a;border-radius:7px;margin-bottom:6px;font-size:14px}
+@media(max-width:540px){
+ #modal:has(#patrol20){padding:12px}
+ #patrol20{font-size:14px}
+ #patrol20 .banner20{padding:12px 9px;gap:5px}
+ #patrol20 .banner20 small{font-size:9px}
+ #patrol20 h2{font-size:19px}
+ #patrol20 p{font-size:12px}
+ #patrol20 .collect20{min-width:96px;max-width:108px}
+ #patrol20 button{font-size:13px;min-height:44px;padding:6px}
+ #patrol20 li{grid-template-columns:1fr 94px;gap:8px;padding:9px}
+ #patrol20 .reset20 small{font-size:11.5px}
+}
