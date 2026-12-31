@@ -44,9 +44,10 @@ exports.game=s=>edit(s,[
  ["if(result.error){const box=", "if(result.error){if($('net16'))netTimer16=setTimeout(()=>{if($('net16')&&$('modal').open)net16()},2600);const box="],
  ["const panes=[['Рейтинг','network16(0)'","const panes=[['Рейтинг','board27()'"],
  [/<div class=eventgrid16>\$\{m\.names\.map.*?(?=<div class=barrow>)/,"${duelView27(m)}"],
- [/ body=btn15\('Пригласить друзей','inviteFriends24\(\)',true\)\+\(result.league\?.*$/m," body=ranking27(result,action)"],
+ [/ body=btn15\('Пригласить друзей','inviteFriends24\(\)',true\)\+\(result.league\?.*$/m," body=arena29(result,action)"],
  ["pop6('Сеть · '+p.name","pop6((m?'Поединок':netView16===0?'Арена':'Сеть')+' · №'+result.rank"],
  ["const invite=p.invite&&!m&&p.invite.until>Date.now()?action('Принять вызов · '+p.invite.name", "const invite=p.invite&&!m&&p.invite.until>Date.now()?action('Принять вызов · №'+players.find(x=>x.id===p.invite.id)?.rank+' '+p.invite.name"],
+ ["portal15(m?[]:panes,","portal15(netView16===0?tabs29():panes,"],
  ["const scroll=$('modal').scrollTop\n pop6((m?'Поединок'", "const scroll=$('modal').scrollTop,showRewards27=$('awards27')?.open\n pop6((m?'Поединок'"],
  ["$('modal').scrollTop=scroll\n netTimer16", "$('modal').scrollTop=scroll;if($('lookup27'))$('lookup27').value=ladder27.q;if(showRewards27&&$('awards27'))$('awards27').open=true\n netTimer16"],
  ["document.activeElement?.id==='clan16'","['clan16','lookup27'].includes(document.activeElement?.id)"]

@@ -19,7 +19,7 @@ patch("if(!localStorage.getItem('pn3-online16'))","if(!window.arena19.joined)")
 patch("if(result.token)localStorage.setItem('pn3-online16',result.token)","if(result.token)window.arena19.joined=true")
 patch(",'X-PN3':localStorage.getItem('pn3-online16')||''","")
 patch("fetch('/play',{method:'POST',headers:{","fetch('/play',{method:'POST',headers:{...window.gameHeaders25(),")
-patch("JSON.stringify({cmd,...data})","JSON.stringify({cmd,...data,scope:window.arena19.scope})")
+patch("JSON.stringify({cmd,...data})","JSON.stringify({cmd,...data,scope:window.arena19.scope,cards29:netView16===0&&ladder27.view===0,refresh29:ladder27.seed})")
 // Only the owner can fetch the separate grant handlers. Never publish them as a static asset.
 let admin=game.match(/const grants16=\[[\s\S]*?draw\(\);admin16\(text\)\s*\}/)?.[0]
 if(!admin)throw Error('Не найден блок выдачи предметов')

@@ -20,7 +20,7 @@ async function roster27(){
  settleDay27()
  const renew=db.season!==Math.floor((Date.now()/86400000+3)/28)
  resetSeason()
- if(renew)db.order=[]
+ if(renew){db.order=[];for(const p of players())delete p.podium29}
  for(let i=0;i<99;i++){
   const id='npc-'+i
   if(db.players[id])continue
@@ -71,16 +71,38 @@ function solo27(p,q,d,rank){
  db.matches.push(m);p.match=m.id
  return m
 }
-async function prepare28(m){
- const members=m.ids.map(user)
- const builds=await Promise.all(members.map(async p=>{
+async function profile29(p){
   if(p.npc)return null
   const source=roster.find(a=>db.players[db.owners[a.scope]]?.id===p.id)
   const profile=source?.scope||Object.keys(db.owners).find(k=>db.players[db.owners[k]]?.id===p.id)
   const key=source?.accountId||db.profiles28[profile]
   const row=key&&await read(env.DB,key,'main')
   return row?JSON.parse(row.content):null
+}
+async function lineup29(result){
+ const {p,rank}=result
+ const pool=result.players.filter(u=>u.id!==p.id&&u.free)
+ const seed=Number.isSafeInteger(data.refresh29)?Math.max(0,data.refresh29):0
+ const chosen=[],profile=await profile29(p)
+ // Prefer a nearby challenger, a larger jump and an actual player.
+ function pick(options){
+  const v=options.filter(u=>!chosen.includes(u))
+  if(v.length)chosen.push(v[seed%v.length])
+ }
+ const higher=pool.filter(u=>u.rank<rank).reverse()
+ pick(higher.slice(0,5))
+ pick(higher.slice(5,20))
+ pick(pool.filter(u=>!u.npc).sort((a,b)=>Number(b.online)-Number(a.online)||Math.abs(a.rank-rank)-Math.abs(b.rank-rank)))
+ const nearby=pool.sort((a,b)=>Math.abs(a.rank-rank)-Math.abs(b.rank-rank))
+ for(let k=chosen.length;k<3;k++)pick(nearby)
+ result.cards29=await Promise.all(chosen.map(async u=>{
+  const q=user(u.id),x=engine28.snapshot(q,await profile29(q),profile?.lv||1)
+  return {...u,hero:x.i,level:x.l,hp:x.max,pet:x.pet,plus:x.plus28}
  }))
+}
+async function prepare28(m){
+ const members=m.ids.map(user)
+ const builds=await Promise.all(members.map(profile29))
  m.units=members.map((p,i)=>engine28.snapshot(p,builds[i],builds[0]?.lv||1))
  m.heroes=m.units.map(x=>x.i);m.frames=[];m.turn=m.ids[m.units[0].time<=m.units[1].time?0:1]
  m.deadline=Date.now()+90000
@@ -95,7 +117,13 @@ function resolve(m,loser){
   league21.win(db,winner)
   winner.score+=20;winner.gold+=12;winner.wins++;winner.items[winner.wins%4]++
   winner.msg='Победа · '+(prior!==rank27(winner)?'место №'+prior+' → №'+rank27(winner):'место №'+prior)+' · +12 монет и реликвия. Монета призыва в почте.'
-  bonus27(winner,{kind:'win',n:prior>rank27(winner)?3:1})
+  const place=rank27(winner),tier=place===1?5:place<=3?4:place<=10?3:place<=25?2:place<=50?1:0
+  const stars=Math.max(0,tier-(winner.podium29||0))
+  if(stars){
+   winner.podium29=tier
+   winner.msg+=' Новый рубеж сезона · +'+stars+' ✧.'
+  }
+  bonus27(winner,{kind:'win',n:prior>place?3:1,stars})
  }
  if(!m.solo||lost.id===m.ids[0]||prior!==rank27(winner)){
   lost.score=Math.max(0,lost.score-12);lost.msg='Поражение · место №'+rank27(lost)

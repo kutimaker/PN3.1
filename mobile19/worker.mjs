@@ -42,6 +42,7 @@ async function play(env,scope,data,identity){
   const seen=db.players[token]?.seen||0
   const week=db.league?.week
   const result=await act(token,token&&data.cmd==='join'?(db.players[token]?.auto?{...data,cmd:'name'}:{cmd:'state'}):data)
+  if(!result.m&&!result.p.finish28&&data.cards29)await lineup29(result)
   const parcels=result.p.parcels?.splice(0,20)||[]
   if(parcels.length){
    result.delivery=true;save()

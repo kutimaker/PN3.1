@@ -26,7 +26,7 @@
  const store=()=>{try{if(pending)localStorage.setItem(key,JSON.stringify({rev,body:pending}));else localStorage.removeItem(key)}catch{}}
  const summary=g=>'Уровень '+g.lv+' · сюжет '+g.journey13.cleared+'/250 · этаж '+g.floor
  function download(body){
-  if(!body)return
+  if(!window.arena19?.owner||!body)return
   const blob=new Blob([JSON.stringify({ashmoon:19,slot,game:JSON.parse(body)})],{type:'application/json'})
   const a=el('a','');a.href=URL.createObjectURL(blob);a.download='AshMoon-'+slot+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
@@ -40,9 +40,9 @@
  }
  function conflict(){
   halt=true;clearTimeout(timer);state('Есть новая версия','warn')
-  show('Игра открыта на другом устройстве',note('Облачное сохранение новее. Вы можете скачать здешнюю копию перед загрузкой свежей версии.'),
+  show('Игра открыта на другом устройстве',note('Облачное сохранение новее. Загрузите его, чтобы продолжить игру.'),
    btn('Загрузить из облака',()=>{try{localStorage.removeItem(key)}catch{}location.reload()},true),
-   btn('Скачать эту копию',()=>download(pending||last)))
+   ...(window.arena19?.owner?[btn('Скачать эту копию',()=>download(pending||last))]:[]))
  }
  async function flush(closing=false){
   if(!active||halt||!pending||checking||document.hidden&&!closing)return
@@ -138,7 +138,7 @@
    show('Сохранение не подходит',note('Выберите файл AshMoon 1.9. Профиль в файле должен совпадать с выбранным.'),btn('Назад',menu));return
   }
   show('Загрузить этого героя?',note(summary(g)),note(rev?'Будет заменено текущее облачное сохранение. Сначала скачайте его копию.':'Локальная копия на компьютере останется у вас.'),
-   ...(last?[btn('Скачать текущую копию',()=>download(last))]:[]),btn('Сохранить в облаке',()=>apply(g),true),btn('Отмена',menu))
+   ...(window.arena19?.owner&&last?[btn('Скачать текущую копию',()=>download(last))]:[]),btn('Сохранить в облаке',()=>apply(g),true),btn('Отмена',menu))
  }
  const input=el('input','');input.type='file';input.accept='.json,application/json'
  input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>1250000)throw Error();review(JSON.parse(await f.text()))}catch{review(null)}finally{input.value=''}}
@@ -218,7 +218,7 @@
   }
   show(userName?'Профиль · '+userName:'Облачное сохранение',note(pending?'Отправка не завершена. Дождитесь отметки «Сохранено».':stamp?'Последняя запись · '+new Date(stamp).toLocaleString('ru-RU'):'Выберите героя и деревню, чтобы сохранить игру.'),
    btn('Вернуться в игру',()=>gate.close(),true),btn('Синхронизировать',async()=>{gate.close();await refresh()}),
-   ...((pending||last)?[btn('Скачать копию',()=>download(pending||last))]:[]),
+   ...(window.arena19?.owner&&(pending||last)?[btn('Скачать копию',()=>download(pending||last))]:[]),
    btn('Пригласить друзей',invite),...(window.arena19.owner?[btn('Перенести с компьютера',transfer),btn(other==='Тестовый'?'Админ-профиль':other+' профиль',swap)]:[]),
    signOut())
  }

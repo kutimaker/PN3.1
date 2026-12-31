@@ -27,3 +27,55 @@
 .entry27 button,.lead27 button,.pages27 button,.find27 button{padding:7px;font-size:13px}
 .entry27 small,.lead27 p{font-size:12px}.lead27 h2{font-size:16px!important}.ladder27>p{font-size:14px}
 }
+
+#modal:has(.arena29),#modal:has(.prizes29){width:min(98vw,925px)}
+#net16:has(.arena29),#net16:has(.prizes29){padding:6px;background:#4b281b;border-color:#d2a366;text-align:center;color:#ffedc2}
+.arena29{display:grid;grid-template-columns:1fr 2.55fr;gap:10px;margin:4px auto 8px}
+.arena29 .paper15,.prizes29{padding:14px 10px}
+#net16 :is(.arena29,.prizes29) :is(h2,h3,p,small){color:#492810;text-shadow:none;overflow-wrap:anywhere;line-height:1.26}
+#net16 .arena29 p{margin:7px 0}
+.choices29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#net16 .rival29{border:1px solid #bf9452;border-radius:7px;display:flex;align-items:center;flex-direction:column;padding:8px 3px;gap:4px;color:#492810;background:linear-gradient(#fff3d6,#f5dba9);min-width:0}
+#net16 .rival29 :is(h3,p){margin:0}
+#net16 .rival29 h3{font:700 16px Georgia,serif}
+#net16 .rival29 p,#net16 .arena29 small{font-size:13px}
+.place29{font:bold 22px Georgia;color:#8a3a12}
+.me29 .place29{display:block;font-size:29px}
+#net16 .rival29 .sprite{width:102px;height:102px;display:block}
+.pet29{height:46px;display:grid;place-items:center;margin-top:auto}
+#net16 .pet29 .pet12{width:46px;height:46px;display:block;position:static;transform:none;animation:none}
+#net16 .rival29 button{margin-top:4px;background:linear-gradient(#b35221,#7d2d10);padding:8px 4px;width:92%}
+#net16 .pay29{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;width:100%;background:#f6dfa7;color:#623613;text-shadow:none;font-size:14px}
+.pay29>span{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:4px 8px;font-weight:500}
+.pay29>strong{grid-area:1/2/3/3;font-size:24px}
+.links29,.milestones29{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.matrix29{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #b98d58;border-radius:6px;overflow:hidden}
+.matrix29 b{background:#6e4027;color:#ffe9bb}
+.matrix29>*,.milestones29>*{padding:7px 2px;border-bottom:1px solid #b98d5860}
+.milestones29 span{flex:1;border:1px solid #ba8f4f;border-radius:5px}
+.mine29{background:#d6e6af;color:#314d1b;font-weight:700}
+@media(max-width:700px){
+ #modal:has(:is(.arena29,.prizes29,.ladder27)) .tabs15{display:flex;padding:0;gap:2px}
+ #modal:has(:is(.arena29,.prizes29,.ladder27)) .tabs15 button{font-size:clamp(10px,2.8vw,14px);padding:9px 2px;min-width:0;min-height:36px;border-width:1px;flex:auto}
+ #net16:has(.arena29),#net16:has(.prizes29){padding:3px}
+ .arena29{grid-template-columns:1fr;gap:5px}
+ .arena29 .paper15,.prizes29{padding:6px 4px;border-width:2px}
+ #net16 .me29{display:grid;grid-template-columns:19% 1fr 45%;gap:3px;align-items:center;font-size:12px}
+ #net16 .me29 .sprite{grid-area:1/1/4/2;width:58px;height:58px}
+ #net16 .me29 h3:first-child{display:none}
+ #net16 .me29 h3,#net16 .me29 p{margin:0;font-size:12px}
+ .me29 .place29{font-size:18px;grid-area:1/2}
+ .me29 p:last-of-type{grid-area:1/3/3/4}
+ #net16 .me29 button{grid-area:3/3;padding:5px 1px;font-size:11px}
+ #net16 .pick29 h2{font-size:16px;margin:0 0 5px}
+ .choices29{gap:3px}
+ #net16 .rival29{padding:5px 1px;font-size:12px}
+ #net16 .rival29 .sprite{width:min(22vw,88px);height:min(22vw,88px)}
+ #net16 .rival29 h3{font-size:13px}
+ #net16 .arena29 small,#net16 .rival29 p{font-size:11px}
+ .rival29 .place29{font-size:18px}
+ #net16 .rival29 button{font-size:12px;padding:8px 0}
+ #net16 .pay29,#net16 .links29 button{font-size:12px;padding:5px}
+ #net16 .pick29>p,.prizes29 p{font-size:12px}
+ .matrix29,.milestones29{font-size:clamp(10px,2.9vw,14px)}
+}

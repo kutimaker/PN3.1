@@ -28,7 +28,7 @@ function deliver27(g,d){
    if(t===0&&d.grade===5&&d.i===10)o.star17=true
    g.bag.unshift(o)
   }
- }else if(d.kind==='win'){s.coins++;h.points+=d.n}
+ }else if(d.kind==='win'){s.coins+=1+(d.stars||0);h.points+=d.n}
  else if(d.kind==='day'){
   const k=d.n;g.xp+=k*20;level(Math.floor(g.xp/100));g.xp%=100
   g.gold+=75*k;h.points+=k*2;w.medals+=k
